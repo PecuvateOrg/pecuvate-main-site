@@ -3,27 +3,27 @@
 // redirect in netlify.toml from the old path (as /kits/ → /pals/ does).
 export const PALS = { plural: 'PALs', singular: 'PAL', path: 'pals' } as const;
 
-export const palsUrl = () => `/${PALS.path}/`;
-export const palUrl = (slug: string) => `/${PALS.path}/${slug}/`;
-export const palHelpUrl = (slug: string, article?: string) => `/${PALS.path}/${slug}/help/${article ? `${article}/` : ''}`;
+export const enginesUrl = () => `/${PALS.path}/`;
+export const engineUrl = (slug: string) => `/${PALS.path}/${slug}/`;
+export const engineHelpUrl = (slug: string, article?: string) => `/${PALS.path}/${slug}/help/${article ? `${article}/` : ''}`;
 
-export type GearStatus = 'available' | 'in-development';
+export type EngineStatus = 'available' | 'in-development';
 
-export interface PAL {
+export interface Engine {
   slug: string;
   name: string; // e.g. "Finance" → shown as "Finance PAL"
-  status: GearStatus;
+  status: EngineStatus;
   summary: string;
   forWho: string;
   tools: { title: string; body: string }[];
   // Where the customer's data lives: shown first under "Good to know".
   dataNote: string;
   notes: string[];
-  // Interim route while the pal is in development, if one exists.
+  // Interim route while the engine is in development, if one exists.
   interim?: { label: string; href: string };
 }
 
-export const pals: PAL[] = [
+export const engines: Engine[] = [
   {
     slug: 'finance',
     name: 'Finance',

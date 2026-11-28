@@ -3,27 +3,27 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
 import { getCollection } from 'astro:content';
-import { PALS, pals, palsUrl, palHelpUrl, type PAL } from '@/lib/pals';
+import { PALS, engines, enginesUrl, engineHelpUrl, type Engine } from '@/lib/pals';
 
 export function getStaticPaths() {
-  return pals.map((pal) => ({ params: { slug: pal.slug }, props: { pal } }));
+  return engines.map((engine) => ({ params: { slug: engine.slug }, props: { engine } }));
 }
 
-const { pal } = Astro.props as { pal: PAL };
-const title = `${pal.name} ${PALS.singular}`;
-const hasHelp = (await getCollection('palHelp')).some((a) => a.id.startsWith(`${pal.slug}/`));
+const { engine } = Astro.props as { engine: Engine };
+const title = `${engine.name} ${PALS.singular}`;
+const hasHelp = (await getCollection('engineHelp')).some((a) => a.id.startsWith(`${engine.slug}/`));
 ---
 
-<BaseLayout title={`${title} — Pecuvate`} description={pal.summary}>
+<BaseLayout title={`${title} — Pecuvate`} description={engine.summary}>
   <SiteHeader />
   <main>
     <section class="py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <a href={palsUrl()} class="inline-flex min-h-[44px] items-center text-sm text-ink-muted hover:text-ink-primary mb-6">← All {PALS.plural}</a>
-        {pal.status === 'in-development' && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">In development</p>}
+        <a href={enginesUrl()} class="inline-flex min-h-[44px] items-center text-sm text-ink-muted hover:text-ink-primary mb-6">← All {PALS.plural}</a>
+        {engine.status === 'in-development' && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">In development</p>}
         <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-ink-primary">{title}</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">{pal.summary}</p>
-        <p class="mt-4 text-sm text-ink-muted">For: {pal.forWho}</p>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">{engine.summary}</p>
+        <p class="mt-4 text-sm text-ink-muted">For: {engine.forWho}</p>
       </div>
     </section>
 
@@ -31,7 +31,7 @@ const hasHelp = (await getCollection('palHelp')).some((a) => a.id.startsWith(`${
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="tools-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">What your AI app can do with it</h2>
         <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {pal.tools.map((t) => (
+          {engine.tools.map((t) => (
             <li class="border-t-2 border-brand-orange pt-6">
               <h3 class="text-lg font-semibold mb-2 text-ink-primary">{t.title}</h3>
               <p class="text-ink-muted text-sm leading-relaxed">{t.body}</p>
@@ -45,18 +45,18 @@ const hasHelp = (await getCollection('palHelp')).some((a) => a.id.startsWith(`${
       <div class="w-full max-w-3xl mx-auto px-6">
         <h2 id="notes-heading" class="text-3xl font-semibold mb-8 text-ink-primary text-center">Good to know</h2>
         <div class="space-y-6 text-ink-muted leading-relaxed">
-          <p>{pal.dataNote}</p>
-          {pal.notes.map((n) => <p>{n}</p>)}
+          <p>{engine.dataNote}</p>
+          {engine.notes.map((n) => <p>{n}</p>)}
         </div>
-        {pal.status === 'in-development' && (
+        {engine.status === 'in-development' && (
           <div class="mt-12 text-center">
             <p class="text-ink-primary font-medium mb-2">How to connect it will appear here when the {title} is released.</p>
-            {pal.interim && <a href={pal.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{pal.interim.label} &rarr;</a>}
+            {engine.interim && <a href={engine.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{engine.interim.label} &rarr;</a>}
           </div>
         )}
         {hasHelp && (
           <div class="mt-8 text-center">
-            <a href={palHelpUrl(pal.slug)} class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">Help and guides for the {title} &rarr;</a>
+            <a href={engineHelpUrl(engine.slug)} class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">Help and guides for the {title} &rarr;</a>
           </div>
         )}
       </div>
