@@ -35,7 +35,7 @@
 
 | Slot | Variant | Why |
 |---|---|---|
-| Navbar | logo + About · Gears · Blog | Gateway site. "Sign in" hidden until the customer account area does a job (2026-11-13) |
+| Navbar | logo + About · PALs · Blog | Gateway site. "Sign in" hidden until the customer account area does a job (2026-11-13) |
 | Footer | four columns: brand line, Explore, Follow, Legal | |
 | Hero | centred text, two buttons (Get in touch · See what we've built) | |
 | CTA | "Work with Pecuvate" closing section → `/contact/` | |
@@ -45,13 +45,13 @@
 ### Homepage — "What we've built"
 - Six product cards, 1 / 2 / 3 columns (phone / `md` / `lg`), house-style cards.
 - Empowr CIC is named once in the section intro (public copy rule), not as a tag on each card.
-- **View more →** only on cards with a page (the Gear pages today).
+- **View more →** only on cards with a page (the PAL pages today).
 
 ### `/contact/`
 - Two columns on desktop (the left column scrolls with the page, not sticky: owner saw "double scrolling", 2026-11-14): left = title, one line, **What happens next** (3 steps), email
   fallback; right = the form in a raised white card. One column on phones.
 - No eyebrow label and no reply-time promise.
-- Topic dropdown: A platform or app · Automation and AI · Operations and finance · Gears ·
+- Topic dropdown: A platform or app · Automation and AI · Operations and finance · PALs ·
   Partnership · Something else. **The list lives in two files that must match:**
   `src/src/pages/contact.astro` and `src/netlify/functions/contact.ts`. A topic missing from
   the function is silently filed as "Something else".
@@ -72,5 +72,5 @@ Framework defaults apply, plus the brand kit's stricter sizes (fields 48px, main
   direction went to the brand kit).
 
 ## Open questions
-- [ ] Gear and product detail pages for the cards without one yet.
+- [ ] PAL and product detail pages for the cards without one yet.
 - [ ] Social sharing image (1200×630, `og:image`): none yet, so links shared on LinkedIn show no picture.

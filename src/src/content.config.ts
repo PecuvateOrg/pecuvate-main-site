@@ -21,11 +21,11 @@ const blog = defineCollection({
   }),
 });
 
-// Help articles for each Gear. Written in the Gear's own repo (docs/support/) and copied here by the
-// hub script projects/scripts/sync-gear-help.mjs after a leak check — never edit them here.
-const gearHelp = defineCollection({
-  loader: glob({ pattern: '*/*.md', base: './src/content/gear-help' }),
+// Help articles for each PAL. Written in the PAL's own repo (docs/support/) and copied here by the
+// hub script projects/scripts/sync-pal-help.mjs after a leak check — never edit them here.
+const palHelp = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './src/content/pal-help' }),
   schema: z.object({ title: z.string(), description: z.string(), order: z.number().default(99) }),
 });
 
-export const collections = { blog, gearHelp };
+export const collections = { blog, palHelp };
