@@ -43,7 +43,7 @@ Read `NON-NEGOTIABLES.md` before doing anything.
 | Framework | Astro | Content-focused static site; no application complexity |
 | Role | Gateway, not a platform | Owner 2026-10-26: management platforms are built as separate Next.js apps; this site stays Astro and links out to them |
 | Deployment | Netlify — `pecuvate.com` | Git-connected, no server to manage |
-| Page type | Landing page + `/blog/` + `/gears/` + `/contact/` | Landing page for presence; blog for the founder's writing; Gears for product customers (one page per Gear plus help pages, generated from `src/src/lib/gears.ts`; `/kits/*` redirects) — scope in the CNS `operations/public-positioning.md` § Gears surface |
+| Page type | Landing page + `/blog/` + `/pals/` + `/contact/` | Landing page for presence; blog for the founder's writing; PALs for product customers (one page per PAL plus help pages, generated from `src/src/lib/pals.ts`; `/kits/*` redirects) — scope in the CNS `operations/public-positioning.md` § PALs surface |
 | Blog | Astro content collection (Markdown in repo), RSS + sitemap | Owned, indexable, no third-party dependency; replaced the Medium RSS plan 2026-09-30 |
 | Design aesthetic | Systems-thinking, architectural | Mirrors Pecuvate's methodology |
 | Styling | Tailwind CSS | Agreed post-initial decisions |

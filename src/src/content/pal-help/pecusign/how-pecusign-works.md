@@ -4,7 +4,7 @@ description: From a finished document to a sealed, signed copy, step by step, an
 order: 1
 ---
 
-PecuSign is the signing Gear from Pecuvate. Your AI app (Claude, ChatGPT or another) writes the
+PecuSign is the signing PAL from Pecuvate. Your AI app (Claude, ChatGPT or another) writes the
 document. PecuSign then collects the signatures, seals the signed copy, and gives it back to you.
 
 ## The process

@@ -69,9 +69,15 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-# Kits were renamed Gears on 2026-11-08 (public name lives in src/src/lib/gears.ts).
+# Kits became Gears on 2026-11-08 and Gears became PALs on 2026-11-28 (public name lives in src/src/lib/pals.ts).
+[[redirects]]
+  from   = "/gears/*"
+  to     = "/pals/:splat"
+  status = 301
+  force  = true
+
 [[redirects]]
   from   = "/kits/*"
-  to     = "/gears/:splat"
+  to     = "/pals/:splat"
   status = 301
   force  = true

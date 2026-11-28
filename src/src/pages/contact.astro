@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
-const topics = ['A platform or app', 'Automation and AI', 'Operations and finance', 'Gears', 'Partnership', 'Something else'];
+const topics = ['A platform or app', 'Automation and AI', 'Operations and finance', 'PALs', 'Partnership', 'Something else'];
 const email = 'enquiries@pecuvate.com';
 const steps = ['We read your message.', 'We reply by email with how we’d approach it.', 'If it’s a fit, we set up a short call.'];
 const input = 'w-full min-h-[48px] px-4 rounded-xl border border-brand-gray bg-surface text-base text-ink-primary placeholder:text-ink-muted/70 hover:border-ink-muted focus:bg-white focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/20 outline-none transition';
@@ -13,7 +13,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
 
 <BaseLayout
   title="Get in touch — Pecuvate"
-  description="Need something built, a process automated or a Gear connected? Got questions about how we work? Let us know."
+  description="Need something built, a process automated or a PAL connected? Got questions about how we work? Let us know."
   canonical="https://www.pecuvate.com/contact/"
 >
   <SiteHeader />
@@ -22,7 +22,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
 
       <div>
         <h1 class="text-4xl md:text-5xl font-semibold mb-4 text-ink-primary text-balance">Tell us what you need</h1>
-        <p class="text-lg text-ink-muted leading-relaxed">Need something built, a process automated or a Gear connected? Got questions about how we work? Let us know.</p>
+        <p class="text-lg text-ink-muted leading-relaxed">Need something built, a process automated or a PAL connected? Got questions about how we work? Let us know.</p>
 
         <h2 class="mt-10 mb-4 text-sm font-semibold text-ink-primary">What happens next</h2>
         <ol class="grid gap-4">

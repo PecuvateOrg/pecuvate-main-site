@@ -1,17 +1,17 @@
-// Gears: the public name for Pecuvate's engines (repos stay "<name>-engine").
-// The public name lives ONLY here. To rename: change GEARS, move pages/gears/, and add a
-// redirect in netlify.toml from the old path (as /kits/ → /gears/ does).
-export const GEARS = { plural: 'Gears', singular: 'Gear', path: 'gears' } as const;
+// PALs: the public name for Pecuvate's engines (repos stay "<name>-engine").
+// The public name lives ONLY here. To rename: change PALS, move pages/pals/, and add a
+// redirect in netlify.toml from the old path (as /kits/ → /pals/ does).
+export const PALS = { plural: 'PALs', singular: 'PAL', path: 'pals' } as const;
 
-export const gearsUrl = () => `/${GEARS.path}/`;
-export const gearUrl = (slug: string) => `/${GEARS.path}/${slug}/`;
-export const gearHelpUrl = (slug: string, article?: string) => `/${GEARS.path}/${slug}/help/${article ? `${article}/` : ''}`;
+export const palsUrl = () => `/${PALS.path}/`;
+export const palUrl = (slug: string) => `/${PALS.path}/${slug}/`;
+export const palHelpUrl = (slug: string, article?: string) => `/${PALS.path}/${slug}/help/${article ? `${article}/` : ''}`;
 
 export type GearStatus = 'available' | 'in-development';
 
-export interface Gear {
+export interface PAL {
   slug: string;
-  name: string; // e.g. "Finance" → shown as "Finance Gear"
+  name: string; // e.g. "Finance" → shown as "Finance PAL"
   status: GearStatus;
   summary: string;
   forWho: string;
@@ -19,11 +19,11 @@ export interface Gear {
   // Where the customer's data lives: shown first under "Good to know".
   dataNote: string;
   notes: string[];
-  // Interim route while the gear is in development, if one exists.
+  // Interim route while the pal is in development, if one exists.
   interim?: { label: string; href: string };
 }
 
-export const gears: Gear[] = [
+export const pals: PAL[] = [
   {
     slug: 'finance',
     name: 'Finance',
