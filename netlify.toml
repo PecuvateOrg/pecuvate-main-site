@@ -87,3 +87,9 @@
   from   = "/pals/:slug/help/*"
   to     = "/pals/:slug/"
   status = 301
+
+# Finance PAL hidden 2026-12-01 (owner) until its description is ready; 302 so it can return.
+[[redirects]]
+  from   = "/pals/finance/*"
+  to     = "/pals/"
+  status = 302

@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
+import Faq from '@/components/Faq.astro';
 import { PALS, engines, enginesUrl, type Engine } from '@/lib/pals';
 
 export function getStaticPaths() {
@@ -18,43 +19,66 @@ const title = `${engine.name} ${PALS.singular}`;
     <section class="py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <a href={enginesUrl()} class="inline-flex min-h-[44px] items-center text-sm text-ink-muted hover:text-ink-primary mb-6">← All {PALS.plural}</a>
-        {engine.status === 'in-development' && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">In development</p>}
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-ink-primary">{title}</h1>
+        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{title}{engine.status === 'in-development' && ' · In development'}</p>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">{engine.heroTitle ?? title}</h1>
         <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">{engine.summary}</p>
-        <p class="mt-4 text-sm text-ink-muted">For: {engine.forWho}</p>
-        <p class="mt-2 text-sm text-ink-muted">Works with: {engine.worksWith}</p>
+        <p class="mt-6 text-sm text-ink-muted">Works with: {engine.worksWith}</p>
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="tools-heading">
+    {engine.problems && (
+      <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="problem-heading">
+        <div class="w-full max-w-content mx-auto px-6">
+          <h2 id="problem-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">The problem</h2>
+          <ul class="grid gap-8 md:grid-cols-3">
+            {engine.problems.map((p) => (
+              <li class="border-t-2 border-surface-subtle pt-6 text-ink-muted leading-relaxed">{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="tools-heading">
       <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="tools-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">What your AI app can do with it</h2>
-        <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {engine.tools.map((t) => (
+        <h2 id="tools-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">How the {title} solves it</h2>
+        <ol class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {engine.tools.map((t, i) => (
             <li class="border-t-2 border-brand-orange pt-6">
+              <p class="text-sm font-medium text-brand-orange-text mb-2">0{i + 1}</p>
               <h3 class="text-lg font-semibold mb-2 text-ink-primary">{t.title}</h3>
               <p class="text-ink-muted text-sm leading-relaxed">{t.body}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="notes-heading">
-      <div class="w-full max-w-3xl mx-auto px-6">
-        <h2 id="notes-heading" class="text-3xl font-semibold mb-8 text-ink-primary text-center">Good to know</h2>
-        <div class="space-y-6 text-ink-muted leading-relaxed">
-          <p>{engine.dataNote}</p>
-          {engine.notes.map((n) => <p>{n}</p>)}
+    {engine.examples && (
+      <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="examples-heading">
+        <div class="w-full max-w-3xl mx-auto px-6">
+          <h2 id="examples-heading" class="text-3xl font-semibold mb-10 text-ink-primary text-center">What you’d say to your AI</h2>
+          <ul class="space-y-4">
+            {engine.examples.map((e) => (
+              <li class="italic text-ink-primary border-l-2 border-brand-orange pl-4">“{e}”</li>
+            ))}
+          </ul>
         </div>
-        {engine.status === 'in-development' && (
-          <div class="mt-12 text-center">
-            <p class="text-ink-primary font-medium mb-2">How to connect it will appear here when the {title} is released.</p>
-            {engine.interim && <a href={engine.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{engine.interim.label}</a>}
-          </div>
-        )}
-      </div>
-    </section>
+      </section>
+    )}
+
+    {engine.faqs && (
+      <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="faq-heading">
+        <Faq items={engine.faqs} headingId="faq-heading" heading={`${title} questions`} />
+        <p class="mt-8 text-center text-sm text-ink-muted px-6">Questions about {PALS.plural} in general? <a href={`${enginesUrl()}#faq-heading`} class="text-ink-primary underline underline-offset-4 hover:text-brand-orange-text">See the {PALS.singular} FAQs</a>.</p>
+      </section>
+    )}
+
+    {engine.status === 'in-development' && (
+      <section class="py-12 border-b border-surface-subtle bg-white">
+        <p class="text-center text-ink-primary font-medium px-6">How to connect it will appear here when the {title} is released.</p>
+      </section>
+    )}
   </main>
   <Footer />
 </BaseLayout>

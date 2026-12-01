@@ -1,0 +1,19 @@
+---
+// FAQ list: native <details>, works without JavaScript.
+interface Props { items: { q: string; a: string }[]; headingId: string; heading?: string }
+const { items, headingId, heading = 'Questions' } = Astro.props;
+---
+<div class="w-full max-w-3xl mx-auto px-6">
+  <h2 id={headingId} class="text-3xl font-semibold mb-10 text-ink-primary text-center">{heading}</h2>
+  <div class="divide-y divide-surface-subtle border-y border-surface-subtle">
+    {items.map((f) => (
+      <details class="group">
+        <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink-primary">
+          {f.q}
+          <span aria-hidden="true" class="text-brand-orange-text transition-transform duration-200 group-open:rotate-45">+</span>
+        </summary>
+        <p class="pb-5 text-ink-muted leading-relaxed">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</div>

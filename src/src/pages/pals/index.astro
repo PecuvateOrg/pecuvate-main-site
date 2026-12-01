@@ -2,7 +2,20 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
+import Faq from '@/components/Faq.astro';
 import { PALS, palCards, engineUrl } from '@/lib/pals';
+
+const faqs = [
+  { q: `What is a ${PALS.singular}?`, a: `A ${PALS.singular} (Pecuvate Abstraction Layer) is an engine that runs in the background and connects to your AI. It holds the logic for one job, so you can do that job entirely through prompts.` },
+  { q: `Why not just ask my AI directly?`, a: `Your AI can talk about a task, but how well, accurately and consistently it does the task depends on the logic behind its tools. ${PALS.plural} are built for AI from the start: they turn your prompt into the right steps, give the same result every time and use fewer tokens doing it.` },
+  { q: `Which AI apps work with ${PALS.plural}?`, a: `AI apps that support connectors (MCP), such as Claude. Each ${PALS.singular}’s page lists the apps it works with.` },
+  { q: 'What does it cost?', a: `Start free. As you use a ${PALS.singular} more, you pay only for what you use.` },
+  { q: 'Can I add features?', a: `Yes. Each ${PALS.singular} is a small pack of features that does the core job. Add more features when you need them.` },
+  { q: 'Where does my data go?', a: `A ${PALS.singular} that runs on your computer keeps your data there; it never reaches Pecuvate. An online ${PALS.singular} handles your data only for the task, and files are deleted 30 days after the task is complete unless you pay for storage. Each ${PALS.singular}’s page gives the detail.` },
+  { q: 'Does anything happen without my approval?', a: 'No. Anything that sends, files or cannot be undone is shown to you first, and happens only when you confirm.' },
+  { q: `Is a ${PALS.singular} software or a service?`, a: `Software. It does the work you ask for; you stay responsible for the decisions.` },
+  { q: `Can you build a ${PALS.singular} for my job?`, a: `Tell us what you need through the contact page. New ${PALS.plural} start from the jobs people ask for.` },
+];
 
 const statusLabel = { available: 'Available', 'in-development': 'In development', planned: 'Planned' } as const;
 const SHOWN = 3;
@@ -14,21 +27,21 @@ const how = [
 ];
 ---
 
-<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`${PALS.plural} are engines that give your AI the tools for the work your business needs.`}>
+<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`${PALS.plural} are engines that run in the background, so your AI can carry out real tasks from a prompt, accurately and consistently.`}>
   <SiteHeader />
   <main>
     <section class="pt-16 md:pt-24 pb-10 md:pb-12">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Real jobs for your AI app.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Engines that give your AI the tools for the work your business needs.</p>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Do it all from your AI.</h1>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Engines that run in the background, so your AI can carry out real tasks from a prompt, accurately and consistently.</p>
       </div>
     </section>
 
     <section class="pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="list-heading" class="text-3xl font-semibold mb-4 text-ink-primary text-center">The {PALS.plural}</h2>
-        <p class="text-ink-muted text-center max-w-2xl mx-auto mb-10 text-balance">PAL, short for Pecuvate Abstraction Layer, is an engine built by Pecuvate that gives your AI the tools to do a specific job for your business. Connect a PAL to your AI, then tell it what you need in your own words. Start free, pay as you grow.</p>
+        <p class="text-ink-muted text-center max-w-2xl mx-auto mb-10 text-balance">PAL, short for Pecuvate Abstraction Layer, is a pack of features built to work the way AI does. Connect one to your AI and tell it what you need in your own words; the logic inside the PAL does the rest. Start free, pay as you grow.</p>
         <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {palCards.map((g, i) => (
             <li class:list={['p-8 border border-surface-subtle bg-white flex-col', i < SHOWN ? 'flex' : 'hidden']} data-more={i >= SHOWN ? '' : undefined}>
@@ -75,21 +88,8 @@ const how = [
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="data-heading">
-      <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <h2 id="data-heading" class="text-3xl font-semibold mb-10 text-ink-primary">Where your data goes</h2>
-        <dl class="grid gap-8 md:grid-cols-2 text-left">
-          <div>
-            <dt class="font-semibold text-ink-primary mb-2">On your computer</dt>
-            <dd class="text-ink-muted text-sm leading-relaxed">Your data stays on your computer and never reaches Pecuvate.</dd>
-          </div>
-          <div>
-            <dt class="font-semibold text-ink-primary mb-2">Online</dt>
-            <dd class="text-ink-muted text-sm leading-relaxed">Your data is handled only for the task. Files are deleted 30 days after the task is complete, unless you pay for storage.</dd>
-          </div>
-        </dl>
-        <p class="mt-8 text-sm text-ink-muted">Each {PALS.singular}’s page gives the full detail.</p>
-      </div>
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="faq-heading">
+      <Faq items={faqs} headingId="faq-heading" />
     </section>
 
     <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="suggest-heading">

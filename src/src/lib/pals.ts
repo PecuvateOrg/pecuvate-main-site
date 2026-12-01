@@ -24,14 +24,22 @@ export interface Engine {
   // Where the customer's data lives: shown first under "Good to know".
   dataNote: string;
   notes: string[];
+  // Problem-led page (owner, 2026-12-01). Pages without these fall back to summary.
+  heroTitle?: string;
+  problems?: string[];
+  examples?: string[];
+  faqs?: { q: string; a: string }[];
+  // Off the site entirely: no page, no homepage card (owner, 2026-12-01).
+  hidden?: boolean;
   // Interim route while the engine is in development, if one exists.
   interim?: { label: string; href: string };
 }
 
-export const engines: Engine[] = [
+const allEngines: Engine[] = [
   {
     slug: 'finance',
     name: 'Finance',
+    hidden: true,
     status: 'in-development',
     kind: 'local',
     summary:
@@ -57,14 +65,31 @@ export const engines: Engine[] = [
     status: 'in-development',
     kind: 'online',
     summary:
-      'Have documents signed electronically by asking your AI app, using PecuSign, Pecuvate’s e-signature service. Your AI writes the document; PecuSign collects the signatures, seals the signed copy and hands it back to you.',
+      'Your AI writes the agreement; PecuSign, Pecuvate’s e-signature service, sends it, collects the signatures and gives you back one sealed copy.',
     worksWith: 'AI apps that support online connectors (MCP), such as Claude, on the web, desktop or phone.',
+    heroTitle: 'Get documents signed without leaving your AI.',
+    problems: [
+      'You write the document in one app, upload it to another and chase signers from a third.',
+      'Signing tools charge a monthly fee per user for something you do now and then.',
+      'Signed copies end up scattered across inboxes, with no single record of who signed what.',
+    ],
+    examples: [
+      'Send this board resolution to both directors, one after the other.',
+      'Who still hasn’t signed the volunteer agreement? Send them a reminder.',
+      'Show me who will receive this PDF, then send it once I approve.',
+    ],
+    faqs: [
+      { q: 'Is an electronic signature legally valid?', a: 'Yes. Electronic signatures are recognised in the UK under the Electronic Communications Act 2000. Each signed copy carries a certificate of what happened and an independent timestamp.' },
+      { q: 'Can every document be signed this way?', a: 'Most can. Some, such as certain deeds, have extra formality rules, so check those before sending.' },
+      { q: 'How do signers sign?', a: 'Each signer gets an email, reads the document, types or draws their signature and confirms with a code sent to their email. They don’t need an account or an AI app.' },
+      { q: 'How long are my files kept?', a: 'Your documents pass through PecuSign only while they are being signed. Download and save the signed copy: the files are deleted 30 days after signing is complete. Paid storage keeps them locked for seven years.' },
+    ],
     forWho: 'Organisations that send agreements, board papers or contracts for signature and want their AI app to handle it.',
     tools: [
-      { title: 'Prepare', body: 'Takes the finished PDF and the signers, with an order if it matters: everyone at once, one after another, or some together and then the next.' },
-      { title: 'Send on approval', body: 'Shows you who will be emailed and sends only when you confirm.' },
-      { title: 'Sign', body: 'Each signer reads the document, agrees, types or draws their signature, and confirms with a code sent to their email.' },
-      { title: 'Seal and return', body: 'Builds one signed PDF with a certificate of what happened and an independent timestamp, and sends it to everyone.' },
+      { title: 'Prepare', body: 'Your AI hands over the finished PDF and the signers, in any order you need.' },
+      { title: 'Send on approval', body: 'You see exactly who will be emailed before anything goes out.' },
+      { title: 'Sign', body: 'Signers sign from their email, confirmed with a one-time code.' },
+      { title: 'Seal and return', body: 'Everyone gets one sealed PDF with a signing certificate and timestamp.' },
     ],
     dataNote: 'Your documents pass through PecuSign only while they are being signed. You download the signed copy and save it; we delete the files 30 days after completion. Paid storage keeps them locked for seven years.',
     notes: [
@@ -72,6 +97,8 @@ export const engines: Engine[] = [
     ],
   },
 ];
+
+export const engines = allEngines.filter((e) => !e.hidden);
 
 // Overview cards on /pals/: every PAL, with or without its own page.
 // A card links to a page only when `slug` matches an entry in `engines`.
