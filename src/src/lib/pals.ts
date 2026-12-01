@@ -17,12 +17,6 @@ export interface Engine {
   status: EngineStatus;
   kind: EngineKind;
   summary: string;
-  // One sentence for the overview card.
-  cardLine: string;
-  // An example request, shown on the overview card.
-  example: string;
-  // Short data line for the overview card; full detail is dataNote.
-  dataShort: string;
   // Which AI apps it works with: shown on the PAL's page.
   worksWith: string;
   forWho: string;
@@ -42,9 +36,6 @@ export const engines: Engine[] = [
     kind: 'local',
     summary:
       'Keep your company’s books and prepare draft year-end accounts and corporation tax figures by asking your AI app. Filing once you approve is planned.',
-    cardLine: 'Checks your bank statement against your books, flags differences and prepares draft year-end accounts and tax figures.',
-    example: 'Check this bank statement against my books and flag anything that doesn’t match.',
-    dataShort: 'Needs Claude Desktop. Your books never reach Pecuvate.',
     worksWith: 'Claude Desktop, on your own computer. More desktop AI apps as they add support for local connectors.',
     forWho: 'Founders and small teams who already use an AI app: UK limited companies, companies limited by guarantee, community interest companies and unincorporated clubs, filing micro-entity accounts. Not for registered charities.',
     tools: [
@@ -67,9 +58,6 @@ export const engines: Engine[] = [
     kind: 'online',
     summary:
       'Have documents signed electronically by asking your AI app, using PecuSign, Pecuvate’s e-signature service. Your AI writes the document; PecuSign collects the signatures, seals the signed copy and hands it back to you.',
-    cardLine: 'Uses PecuSign to send your PDF for signature and return a sealed, signed copy with a record of who signed.',
-    example: 'Show me who will receive this PDF, then send it to both directors once I approve.',
-    dataShort: 'Works on the web and your phone. Files are deleted 30 days after signing is complete; paid storage keeps them for seven years.',
     worksWith: 'AI apps that support online connectors (MCP), such as Claude, on the web, desktop or phone.',
     forWho: 'Organisations that send agreements, board papers or contracts for signature and want their AI app to handle it.',
     tools: [
@@ -83,4 +71,40 @@ export const engines: Engine[] = [
       'Electronic signatures are recognised in the UK under the Electronic Communications Act 2000. Some documents, such as certain deeds, have extra formality rules.',
     ],
   },
+];
+
+// Overview cards on /pals/: every PAL, with or without its own page.
+// A card links to a page only when `slug` matches an entry in `engines`.
+export interface PalCard {
+  name: string; // shown as "<name> PAL"
+  product?: string; // "Powered by …"
+  status: EngineStatus | 'planned';
+  kind?: EngineKind; // omitted until decided
+  line: string;
+  example: string;
+  slug?: string;
+}
+
+export const palCards: PalCard[] = [
+  { name: 'E-Sign', product: 'PecuSign', status: 'in-development', kind: 'online', slug: 'pecusign',
+    line: 'Agreements prepared, sent and signed by your AI.',
+    example: 'Show me who will receive this PDF, then send it to both directors once I approve.' },
+  { name: 'Finance', status: 'in-development', kind: 'local', slug: 'finance',
+    line: 'Books kept and year-end accounts prepared by your AI.',
+    example: 'Check this bank statement against my books and flag anything that doesn’t match.' },
+  { name: 'Inbox', product: 'PecuBox', status: 'in-development', kind: 'online',
+    line: 'The inbox your team needs, on your Google mail.',
+    example: 'Turn this week’s customer emails into a to-do list for the team.' },
+  { name: 'Bookings', product: 'PecuBook', status: 'in-development', kind: 'online',
+    line: 'Run your sessions on the rules we built for our own members platform.',
+    example: 'Add a Saturday class for twelve people and email the regulars.' },
+  { name: 'Compliance', status: 'in-development', kind: 'online',
+    line: 'Company decisions, registers and filings kept in order.',
+    example: 'What’s due at Companies House this quarter?' },
+  { name: 'Freelance', status: 'planned',
+    line: 'Freelancers onboarded, contracted and paid your way.',
+    example: 'Onboard our new coach and send them the agreement to sign.' },
+  { name: 'Patron', status: 'planned',
+    line: 'Run donations and supporter campaigns, built on our Heroes platform.',
+    example: 'Start a campaign to fund new equipment and thank everyone who gives.' },
 ];
