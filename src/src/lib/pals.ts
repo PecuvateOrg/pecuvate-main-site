@@ -62,12 +62,12 @@ export const engines: Engine[] = [
   },
   {
     slug: 'pecusign',
-    name: 'PecuSign',
+    name: 'E-Sign',
     status: 'in-development',
     kind: 'online',
     summary:
-      'Have documents signed electronically by asking your AI app. Your AI writes the document; PecuSign collects the signatures, seals the signed copy and hands it back to you.',
-    cardLine: 'Sends your PDF for signature and returns a sealed, signed copy with a record of who signed.',
+      'Have documents signed electronically by asking your AI app, using PecuSign, Pecuvate’s e-signature service. Your AI writes the document; PecuSign collects the signatures, seals the signed copy and hands it back to you.',
+    cardLine: 'Uses PecuSign to send your PDF for signature and return a sealed, signed copy with a record of who signed.',
     example: 'Show me who will receive this PDF, then send it to both directors once I approve.',
     dataShort: 'Works on the web and your phone. Files are deleted 30 days after signing is complete; paid storage keeps them for seven years.',
     worksWith: 'AI apps that support online connectors (MCP), such as Claude, on the web, desktop or phone.',
