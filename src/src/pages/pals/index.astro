@@ -5,6 +5,7 @@ import Footer from '@/components/Footer.astro';
 import { PALS, palCards, engineUrl } from '@/lib/pals';
 
 const statusLabel = { available: 'Available', 'in-development': 'In development', planned: 'Planned' } as const;
+const SHOWN = 3;
 const kindLabel = { local: 'Runs on your computer', online: 'Runs online' } as const;
 const how = [
   { title: `Connect a ${PALS.singular} to your AI app`, body: `Each ${PALS.singular}’s page lists the AI apps it works with, and shows how to connect it once it’s released.` },
@@ -13,24 +14,24 @@ const how = [
 ];
 ---
 
-<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`A ${PALS.singular} (Pecuvate Abstraction Layer) is an engine built by Pecuvate that gives your AI the tools to do a specific job for your business.`}>
+<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`${PALS.plural} are engines that give your AI the tools for the work your business needs.`}>
   <SiteHeader />
   <main>
     <section class="pt-16 md:pt-24 pb-10 md:pb-12">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Give your AI the tools your business needs.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">PAL, short for Pecuvate Abstraction Layer, is an engine built by Pecuvate that gives your AI the tools to do a specific job for your business. Connect a PAL to your AI, then tell it what you need in your own words.</p>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Real jobs for your AI app.</h1>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Engines that give your AI the tools for the work your business needs.</p>
       </div>
     </section>
 
     <section class="pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="list-heading" class="text-3xl font-semibold mb-4 text-ink-primary text-center">The {PALS.plural}</h2>
-        <p class="text-ink-muted text-center max-w-2xl mx-auto mb-10 text-balance">Start free, pay as you grow.</p>
-        <ul class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-          {palCards.map((g) => (
-            <li class="p-8 border border-surface-subtle bg-white flex flex-col">
+        <p class="text-ink-muted text-center max-w-2xl mx-auto mb-10 text-balance">PAL, short for Pecuvate Abstraction Layer, is an engine built by Pecuvate that gives your AI the tools to do a specific job for your business. Connect a PAL to your AI, then tell it what you need in your own words. Start free, pay as you grow.</p>
+        <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {palCards.map((g, i) => (
+            <li class:list={['p-8 border border-surface-subtle bg-white flex-col', i < SHOWN ? 'flex' : 'hidden']} data-more={i >= SHOWN ? '' : undefined}>
               <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{[g.kind && kindLabel[g.kind], statusLabel[g.status]].filter(Boolean).join(' · ')}</p>
               <h3 class="text-lg font-semibold text-ink-primary">{g.name} {PALS.singular}</h3>
               {g.product && <p class="text-sm text-ink-muted">Powered by {g.product}</p>}
@@ -44,6 +45,18 @@ const how = [
             </li>
           ))}
         </ul>
+        {palCards.length > SHOWN && (
+          <div class="mt-10 text-center">
+            <button type="button" id="more-pals" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">View more {PALS.plural}</button>
+          </div>
+        )}
+        <noscript><style>[data-more]{display:flex!important}#more-pals{display:none}</style></noscript>
+        <script>
+          document.getElementById('more-pals')?.addEventListener('click', (e) => {
+            document.querySelectorAll('[data-more]').forEach((el) => { el.classList.remove('hidden'); el.classList.add('flex'); });
+            (e.currentTarget as HTMLElement).parentElement?.remove();
+          });
+        </script>
       </div>
     </section>
 
