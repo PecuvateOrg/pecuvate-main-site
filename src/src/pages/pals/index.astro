@@ -3,90 +3,61 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
 import { PALS, engines, engineUrl } from '@/lib/pals';
-
-const kinds = [
-  {
-    title: 'Local',
-    body: `Installed on your own computer. Your data stays there and never reaches Pecuvate. Needs a desktop AI app that supports local connectors, such as Claude Desktop.`,
-  },
-  {
-    title: 'Online',
-    body: `Runs on Pecuvate’s servers, so it works from your AI app on the web and on your phone. Your data is handled only for the task, and no copy is kept unless you pay for storage.`,
-  },
-];
-
-const how = [
-  { title: 'Connect it to your AI app', body: `Add the ${PALS.singular} to Claude, ChatGPT or another AI app that supports connectors (MCP). A local ${PALS.singular} is installed once; an online one is added by its web address.` },
-  { title: 'Ask for what you need', body: `Your AI app can now use the ${PALS.singular}’s tools. You ask in plain words; it does the work and checks it.` },
-  { title: 'Approve what matters', body: 'Anything that files, sends or cannot be undone is shown to you first, and happens only when you confirm.' },
-];
 ---
 
-<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`${PALS.plural} add tools Pecuvate has built to the AI app you already use, so it can do a real job end to end, with you approving every step that matters.`}>
+<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`A ${PALS.singular} (Pecuvate Abstraction Layer) gives the AI app you already use the tools, rules and checks for one specific job.`}>
   <SiteHeader />
   <main>
     <section class="py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
         <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Give the AI app you already use a real job to do.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">A {PALS.singular} is a set of tools Pecuvate has built for one job, such as keeping the books or collecting signatures. Connect it to your AI app and the app can do that job properly, end to end, while you approve every step that matters.</p>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">A {PALS.singular} (Pecuvate Abstraction Layer) connects to your AI app and gives it the tools, rules and checks for one specific job. You ask in your own words, and confirm before anything is sent or filed.</p>
+        <a href="#list-heading" class="mt-8 inline-flex min-h-[44px] items-center text-brand-orange-text font-medium hover:underline">Explore the {PALS.plural} &darr;</a>
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="why-heading">
-      <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <h2 id="why-heading" class="text-3xl font-semibold mb-6 text-ink-primary">Why {PALS.plural} exist</h2>
-        <p class="text-ink-muted leading-relaxed text-balance">AI apps are good at understanding what you want. They are not built to know the rules of a filing, prove a figure against a bank balance or seal a signed document. A {PALS.singular} carries that exact part: the rules, the checks and the connection to the outside service. You keep the app you know, and it gains a job it can be trusted with.</p>
-        <p class="mt-4 text-ink-muted leading-relaxed text-balance">Every {PALS.singular} keeps as little of your data as the job allows, and says on its page exactly where your data goes.</p>
-      </div>
-    </section>
-
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="kinds-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="list-heading">
       <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="kinds-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">Two kinds of {PALS.singular}</h2>
-        <div class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-          {kinds.map((k) => (
-            <div class="p-8 border border-surface-subtle bg-white">
-              <h3 class="text-lg font-semibold mb-3 text-ink-primary">{k.title}</h3>
-              <p class="text-ink-muted text-sm leading-relaxed">{k.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="how-heading">
-      <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="how-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">How it works</h2>
-        <ol class="grid gap-8 md:grid-cols-3">
-          {how.map((s, i) => (
-            <li class="border-t-2 border-brand-orange pt-6">
-              <p class="text-sm font-medium text-brand-orange-text mb-2">0{i + 1}</p>
-              <h3 class="text-lg font-semibold mb-2 text-ink-primary">{s.title}</h3>
-              <p class="text-ink-muted text-sm leading-relaxed">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-12 text-center text-sm text-ink-muted max-w-2xl mx-auto text-balance">{PALS.plural} are software, not a service. You stay responsible for the decisions, and nothing is filed, sent or signed without your approval.</p>
-      </div>
-    </section>
-
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="list-heading">
-      <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="list-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">Choose a {PALS.singular}</h2>
-        <ul class="flex flex-wrap justify-center gap-8">
+        <h2 id="list-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center scroll-mt-24">Choose a {PALS.singular}</h2>
+        <ul class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
           {engines.map((g) => (
-            <li class="w-full md:w-[calc((100%-4rem)/3)] p-8 border border-surface-subtle bg-white flex flex-col">
+            <li class="p-8 border border-surface-subtle bg-white flex flex-col">
               <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{g.kind === 'local' ? 'Local' : 'Online'}{g.status === 'in-development' && ' · In development'}</p>
               <h3 class="text-lg font-semibold mb-3 text-ink-primary">{g.name} {PALS.singular}</h3>
-              <p class="text-ink-muted text-sm leading-relaxed mb-6">{g.summary}</p>
-              <a href={engineUrl(g.slug)} class="mt-auto inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">
-                About the {g.name} {PALS.singular}
-              </a>
+              <p class="text-ink-muted text-sm leading-relaxed mb-4">{g.cardLine}</p>
+              <p class="text-sm italic text-ink-primary border-l-2 border-brand-orange pl-4 mb-4">“{g.example}”</p>
+              <p class="text-ink-muted text-xs leading-relaxed mb-6">{g.dataShort}</p>
+              <div class="mt-auto flex flex-col gap-2">
+                <a href={engineUrl(g.slug)} class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">
+                  Explore the {g.name} {PALS.singular}
+                </a>
+                {g.interim && <a href={g.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center justify-center text-sm text-brand-orange-text hover:underline">{g.interim.label} &rarr;</a>}
+              </div>
             </li>
           ))}
         </ul>
-        <p class="mt-12 text-center text-ink-muted">Have a job you’d like a {PALS.singular} for? <a href="/contact/" class="text-ink-primary underline underline-offset-4 hover:text-brand-orange-text">Tell us about it</a>.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="how-heading">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 id="how-heading" class="text-3xl font-semibold mb-6 text-ink-primary">How it works</h2>
+        <p class="text-ink-muted leading-relaxed text-balance">Connect a {PALS.singular} to a compatible AI app and ask for the task. The {PALS.singular} runs the checks built for that job; you review the result and confirm before anything is sent or filed.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="data-heading">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 id="data-heading" class="text-3xl font-semibold mb-6 text-ink-primary">Where your data goes</h2>
+        <p class="text-ink-muted leading-relaxed text-balance">A local {PALS.singular} runs on your computer, so your data never reaches Pecuvate. An online {PALS.singular} handles it only for the task and deletes it within 30 days, unless you pay for storage. Each {PALS.singular}’s page gives the full detail.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="suggest-heading">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 id="suggest-heading" class="text-3xl font-semibold mb-8 text-ink-primary">What would you like your AI app to do?</h2>
+        <a href="/contact/" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">Suggest a {PALS.singular}</a>
       </div>
     </section>
   </main>
