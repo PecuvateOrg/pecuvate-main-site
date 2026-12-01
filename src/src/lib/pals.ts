@@ -91,7 +91,7 @@ export const palCards: PalCard[] = ([
   { name: 'E-Sign', product: 'PecuSign', status: 'in-development', kind: 'online', slug: 'pecusign',
     line: 'Agreements prepared, sent and signed by your AI.',
     example: 'Show me who will receive this PDF, then send it to both directors once I approve.' },
-  { name: 'Finance', status: 'in-development', kind: 'local', slug: 'finance',
+  { name: 'Finance', hidden: true, status: 'in-development', kind: 'local', slug: 'finance',
     line: 'Books kept and year-end accounts prepared by your AI.',
     example: 'Check this bank statement against my books and flag anything that doesn’t match.' },
   { name: 'Inbox', product: 'PecuBox', status: 'in-development', kind: 'online',
