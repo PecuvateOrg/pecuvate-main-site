@@ -2,8 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
-import { getCollection } from 'astro:content';
-import { PALS, engines, enginesUrl, engineHelpUrl, type Engine } from '@/lib/pals';
+import { PALS, engines, enginesUrl, type Engine } from '@/lib/pals';
 
 export function getStaticPaths() {
   return engines.map((engine) => ({ params: { slug: engine.slug }, props: { engine } }));
@@ -11,7 +10,6 @@ export function getStaticPaths() {
 
 const { engine } = Astro.props as { engine: Engine };
 const title = `${engine.name} ${PALS.singular}`;
-const hasHelp = (await getCollection('engineHelp')).some((a) => a.id.startsWith(`${engine.slug}/`));
 ---
 
 <BaseLayout title={`${title} — Pecuvate`} description={engine.summary}>
@@ -53,11 +51,6 @@ const hasHelp = (await getCollection('engineHelp')).some((a) => a.id.startsWith(
           <div class="mt-12 text-center">
             <p class="text-ink-primary font-medium mb-2">How to connect it will appear here when the {title} is released.</p>
             {engine.interim && <a href={engine.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{engine.interim.label}</a>}
-          </div>
-        )}
-        {hasHelp && (
-          <div class="mt-8 text-center">
-            <a href={engineHelpUrl(engine.slug)} class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">Help and guides for the {title} &rarr;</a>
           </div>
         )}
       </div>

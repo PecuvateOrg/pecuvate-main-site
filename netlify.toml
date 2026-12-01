@@ -81,3 +81,9 @@
   to     = "/pals/:splat"
   status = 301
   force  = true
+
+# PAL help pages removed 2026-12-01 (owner): one help space for all PALs is planned.
+[[redirects]]
+  from   = "/pals/:slug/help/*"
+  to     = "/pals/:slug/"
+  status = 301

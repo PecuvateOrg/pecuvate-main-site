@@ -83,9 +83,11 @@ export interface PalCard {
   line: string;
   example: string;
   slug?: string;
+  // Kept off the page until its description is ready (owner, 2026-12-01).
+  hidden?: boolean;
 }
 
-export const palCards: PalCard[] = [
+export const palCards: PalCard[] = ([
   { name: 'E-Sign', product: 'PecuSign', status: 'in-development', kind: 'online', slug: 'pecusign',
     line: 'Agreements prepared, sent and signed by your AI.',
     example: 'Show me who will receive this PDF, then send it to both directors once I approve.' },
@@ -98,13 +100,13 @@ export const palCards: PalCard[] = [
   { name: 'Bookings', product: 'PecuBook', status: 'in-development', kind: 'online',
     line: 'Run your sessions on the rules we built for our own members platform.',
     example: 'Add a Saturday class for twelve people and email the regulars.' },
-  { name: 'Compliance', status: 'in-development', kind: 'online',
+  { name: 'Compliance', hidden: true, status: 'in-development', kind: 'online',
     line: 'Company decisions, registers and filings kept in order.',
     example: 'What’s due at Companies House this quarter?' },
-  { name: 'Freelance', status: 'planned',
+  { name: 'Freelance', hidden: true, status: 'planned',
     line: 'Freelancers onboarded, contracted and paid your way.',
     example: 'Onboard our new coach and send them the agreement to sign.' },
-  { name: 'Patron', status: 'planned',
+  { name: 'Patron', hidden: true, status: 'planned',
     line: 'Run donations and supporter campaigns, built on our Heroes platform.',
     example: 'Start a campaign to fund new equipment and thank everyone who gives.' },
-];
+] as PalCard[]).filter((c) => !c.hidden);
