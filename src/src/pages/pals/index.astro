@@ -3,6 +3,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
 import { PALS, engines, engineUrl } from '@/lib/pals';
+const how = [
+  { title: 'Connect it to your AI app', body: `Add it to Claude, ChatGPT or another AI app that supports connectors (MCP): online, or installed on your computer where a ${PALS.singular} offers it.` },
+  { title: 'Ask for what you need', body: `Your AI app can now use the ${PALS.singular}’s tools. You ask in plain words; it does the work.` },
+  { title: 'Approve what matters', body: 'Anything that files, sends or cannot be undone is shown to you first, and happens only when you confirm.' },
+];
 ---
 
 <BaseLayout title={`${PALS.plural} — Pecuvate`} description={`A ${PALS.singular} (Pecuvate Abstraction Layer) gives the AI app you already use the tools, rules and checks for one specific job.`}>
@@ -41,9 +46,17 @@ import { PALS, engines, engineUrl } from '@/lib/pals';
     </section>
 
     <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="how-heading">
-      <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <h2 id="how-heading" class="text-3xl font-semibold mb-6 text-ink-primary">How it works</h2>
-        <p class="text-ink-muted leading-relaxed text-balance">Connect a {PALS.singular} to a compatible AI app and ask for the task. The {PALS.singular} runs the checks built for that job; you review the result and confirm before anything is sent or filed.</p>
+      <div class="w-full max-w-content mx-auto px-6">
+        <h2 id="how-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">How it works</h2>
+        <ol class="grid gap-8 md:grid-cols-3">
+          {how.map((s, i) => (
+            <li class="border-t-2 border-brand-orange pt-6">
+              <p class="text-sm font-medium text-brand-orange-text mb-2">0{i + 1}</p>
+              <h3 class="text-lg font-semibold mb-2 text-ink-primary">{s.title}</h3>
+              <p class="text-ink-muted text-sm leading-relaxed">{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
