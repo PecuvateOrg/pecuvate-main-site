@@ -23,6 +23,8 @@ export interface Engine {
   example: string;
   // Short data line for the overview card; full detail is dataNote.
   dataShort: string;
+  // Which AI apps it works with: shown on the PAL's page.
+  worksWith: string;
   forWho: string;
   tools: { title: string; body: string }[];
   // Where the customer's data lives: shown first under "Good to know".
@@ -40,9 +42,10 @@ export const engines: Engine[] = [
     kind: 'local',
     summary:
       'Keep your company’s books and prepare draft year-end accounts and corporation tax figures by asking your AI app. Filing once you approve is planned.',
-    cardLine: 'Checks bank lines against your balance and prepares draft year-end accounts and tax figures.',
+    cardLine: 'Checks your bank statement against your books, flags differences and prepares draft year-end accounts and tax figures.',
     example: 'Check this bank statement against my books and flag anything that doesn’t match.',
-    dataShort: 'Runs on your computer with Claude Desktop. Your books never reach Pecuvate.',
+    dataShort: 'Needs Claude Desktop. Your books never reach Pecuvate.',
+    worksWith: 'Claude Desktop, on your own computer. More desktop AI apps as they add support for local connectors.',
     forWho: 'Founders and small teams who already use an AI app: UK limited companies, companies limited by guarantee, community interest companies and unincorporated clubs, filing micro-entity accounts. Not for registered charities.',
     tools: [
       { title: 'Find your company', body: 'Looks up Companies House, your last accounts and your deadlines from the company name alone.' },
@@ -55,7 +58,7 @@ export const engines: Engine[] = [
       'This is software, not an accountancy service and not tax advice. You, as director, are responsible for the accounts and returns, and nothing is filed without your approval.',
       'Not covered yet: VAT returns, running payroll (it recommends a payroll platform), capital allowances on fixed assets, periods longer than 12 months, and anything above micro-entity size.',
     ],
-    interim: { label: 'Try the Finance Kit for draft accounts', href: 'https://github.com/PecuvateOrg/finance-kit' },
+    interim: { label: 'View the Finance Kit on GitHub ↗', href: 'https://github.com/PecuvateOrg/finance-kit' },
   },
   {
     slug: 'pecusign',
@@ -64,9 +67,10 @@ export const engines: Engine[] = [
     kind: 'online',
     summary:
       'Have documents signed electronically by asking your AI app. Your AI writes the document; PecuSign collects the signatures, seals the signed copy and hands it back to you.',
-    cardLine: 'Sends a finished PDF for signature and returns one sealed, signed copy with a record of the signing.',
-    example: 'Send this PDF to both directors for signature and show me who will receive it first.',
-    dataShort: 'Works from any compatible AI app, on the web or your phone. Files are deleted 30 days after signing.',
+    cardLine: 'Sends your PDF for signature and returns a sealed, signed copy with a record of who signed.',
+    example: 'Show me who will receive this PDF, then send it to both directors once I approve.',
+    dataShort: 'Works on the web and your phone. Files are deleted 30 days after signing is complete; paid storage keeps them for seven years.',
+    worksWith: 'AI apps that support online connectors (MCP), such as Claude, on the web, desktop or phone.',
     forWho: 'Organisations that send agreements, board papers or contracts for signature and want their AI app to handle it.',
     tools: [
       { title: 'Prepare', body: 'Takes the finished PDF and the signers, with an order if it matters: everyone at once, one after another, or some together and then the next.' },

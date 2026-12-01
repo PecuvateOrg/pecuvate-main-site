@@ -4,40 +4,39 @@ import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
 import { PALS, engines, engineUrl } from '@/lib/pals';
 const how = [
-  { title: 'Connect it to your AI app', body: `Add it to Claude, ChatGPT or another AI app that supports connectors (MCP): online, or installed on your computer where a ${PALS.singular} offers it.` },
+  { title: `Connect a ${PALS.singular} to your AI app`, body: `Each ${PALS.singular}’s page lists the AI apps it works with, and shows how to connect it once it’s released. ${PALS.singular} stands for Pecuvate Abstraction Layer: the layer between your AI app and the job.` },
   { title: 'Ask for what you need', body: `Your AI app can now use the ${PALS.singular}’s tools. You ask in plain words; it does the work.` },
   { title: 'Approve what matters', body: 'Anything that files, sends or cannot be undone is shown to you first, and happens only when you confirm.' },
 ];
 ---
 
-<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`A ${PALS.singular} (Pecuvate Abstraction Layer) gives the AI app you already use the tools, rules and checks for one specific job.`}>
+<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`Each Pecuvate ${PALS.singular} gives your AI app the tools for a specific job, like checking your books or sending a document for signature.`}>
   <SiteHeader />
   <main>
-    <section class="py-16 md:py-24 border-b border-surface-subtle">
+    <section class="pt-16 md:pt-24 pb-10 md:pb-12">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
         <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Real jobs for your AI app.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">A {PALS.singular} (Pecuvate Abstraction Layer) gives your AI app the tools for one job. You approve before anything is sent or filed.</p>
-        <a href="#list-heading" class="mt-8 inline-flex min-h-[44px] items-center text-brand-orange-text font-medium hover:underline">Explore the {PALS.plural} &darr;</a>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Each Pecuvate {PALS.singular} gives your AI app the tools for a specific job, like checking your books or sending a document for signature. You approve anything it sends or files.</p>
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="list-heading">
+    <section class="pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
       <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="list-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center scroll-mt-24">Choose a {PALS.singular}</h2>
+        <h2 id="list-heading" class="text-3xl font-semibold mb-10 text-ink-primary text-center">The {PALS.plural}</h2>
         <ul class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
           {engines.map((g) => (
             <li class="p-8 border border-surface-subtle bg-white flex flex-col">
-              <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{g.kind === 'local' ? 'Local' : 'Online'}{g.status === 'in-development' && ' · In development'}</p>
+              <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{g.kind === 'local' ? 'Runs on your computer' : 'Runs online'}{g.status === 'in-development' && ' · In development'}</p>
               <h3 class="text-lg font-semibold mb-3 text-ink-primary">{g.name} {PALS.singular}</h3>
               <p class="text-ink-muted text-sm leading-relaxed mb-4">{g.cardLine}</p>
               <p class="text-sm italic text-ink-primary border-l-2 border-brand-orange pl-4 mb-4">“{g.example}”</p>
               <p class="text-ink-muted text-xs leading-relaxed mb-6">{g.dataShort}</p>
-              <div class="mt-auto flex flex-col gap-2">
-                <a href={engineUrl(g.slug)} class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">
+              <div class="mt-auto">
+                <a href={engineUrl(g.slug)} class="flex w-full min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">
                   Explore the {g.name} {PALS.singular}
                 </a>
-                {g.interim && <a href={g.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center justify-center text-sm text-brand-orange-text hover:underline">{g.interim.label} &rarr;</a>}
+                <div class="min-h-[44px] mt-2 flex items-center justify-center">{g.interim && <a href={g.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{g.interim.label}</a>}</div>
               </div>
             </li>
           ))}
@@ -45,7 +44,7 @@ const how = [
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="how-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="how-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="how-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">How it works</h2>
         <ol class="grid gap-8 md:grid-cols-3">
@@ -60,14 +59,24 @@ const how = [
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="data-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="data-heading">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <h2 id="data-heading" class="text-3xl font-semibold mb-6 text-ink-primary">Where your data goes</h2>
-        <p class="text-ink-muted leading-relaxed text-balance">A local {PALS.singular} runs on your computer, so your data never reaches Pecuvate. An online {PALS.singular} handles it only for the task and deletes it within 30 days, unless you pay for storage. Each {PALS.singular}’s page gives the full detail.</p>
+        <h2 id="data-heading" class="text-3xl font-semibold mb-10 text-ink-primary">Where your data goes</h2>
+        <dl class="grid gap-8 md:grid-cols-2 text-left">
+          <div>
+            <dt class="font-semibold text-ink-primary mb-2">On your computer</dt>
+            <dd class="text-ink-muted text-sm leading-relaxed">Your data stays on your computer and never reaches Pecuvate.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink-primary mb-2">Online</dt>
+            <dd class="text-ink-muted text-sm leading-relaxed">Your data is handled only for the task. Files are deleted 30 days after the task is complete, unless you pay for storage.</dd>
+          </div>
+        </dl>
+        <p class="mt-8 text-sm text-ink-muted">Each {PALS.singular}’s page gives the full detail.</p>
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="suggest-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="suggest-heading">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <h2 id="suggest-heading" class="text-3xl font-semibold mb-8 text-ink-primary">What would you like your AI app to do?</h2>
         <a href="/contact/" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">Suggest a {PALS.singular}</a>

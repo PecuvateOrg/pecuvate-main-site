@@ -24,6 +24,7 @@ const hasHelp = (await getCollection('engineHelp')).some((a) => a.id.startsWith(
         <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-ink-primary">{title}</h1>
         <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">{engine.summary}</p>
         <p class="mt-4 text-sm text-ink-muted">For: {engine.forWho}</p>
+        <p class="mt-2 text-sm text-ink-muted">Works with: {engine.worksWith}</p>
       </div>
     </section>
 
@@ -51,7 +52,7 @@ const hasHelp = (await getCollection('engineHelp')).some((a) => a.id.startsWith(
         {engine.status === 'in-development' && (
           <div class="mt-12 text-center">
             <p class="text-ink-primary font-medium mb-2">How to connect it will appear here when the {title} is released.</p>
-            {engine.interim && <a href={engine.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{engine.interim.label} &rarr;</a>}
+            {engine.interim && <a href={engine.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{engine.interim.label}</a>}
           </div>
         )}
         {hasHelp && (
