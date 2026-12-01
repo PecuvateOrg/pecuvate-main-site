@@ -4,21 +4,54 @@ import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
 import { PALS, engines, engineUrl } from '@/lib/pals';
 
+const kinds = [
+  {
+    title: 'Local',
+    body: `Installed on your own computer. Your data stays there and never reaches Pecuvate. Needs a desktop AI app that supports local connectors, such as Claude Desktop.`,
+  },
+  {
+    title: 'Online',
+    body: `Runs on Pecuvate’s servers, so it works from your AI app on the web and on your phone. Your data is handled only for the task, and no copy is kept unless you pay for storage.`,
+  },
+];
+
 const how = [
-  { title: 'Connect it to your AI app', body: `Add it to Claude, ChatGPT or another AI app that supports connectors (MCP): online, or installed on your computer where a ${PALS.singular} offers it.` },
-  { title: 'Ask for what you need', body: `Your AI app can now use the ${PALS.singular}’s tools. You ask in plain words; it does the work.` },
+  { title: 'Connect it to your AI app', body: `Add the ${PALS.singular} to Claude, ChatGPT or another AI app that supports connectors (MCP). A local ${PALS.singular} is installed once; an online one is added by its web address.` },
+  { title: 'Ask for what you need', body: `Your AI app can now use the ${PALS.singular}’s tools. You ask in plain words; it does the work and checks it.` },
   { title: 'Approve what matters', body: 'Anything that files, sends or cannot be undone is shown to you first, and happens only when you confirm.' },
 ];
 ---
 
-<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`${PALS.plural} connect tools we’ve built to the AI app you already use, and keep as little of your data as the job allows.`}>
+<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`${PALS.plural} add tools Pecuvate has built to the AI app you already use, so it can do a real job end to end, with you approving every step that matters.`}>
   <SiteHeader />
   <main>
     <section class="py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Our tools, in your AI app. As little of your data as possible.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">A {PALS.singular} adds a set of tools we’ve built to the AI app you already use. Each one says on its page where your data goes: some run entirely on your own computer, others handle your data only for the task and keep no copy.</p>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Give the AI app you already use a real job to do.</h1>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">A {PALS.singular} is a set of tools Pecuvate has built for one job, such as keeping the books or collecting signatures. Connect it to your AI app and the app can do that job properly, end to end, while you approve every step that matters.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="why-heading">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 id="why-heading" class="text-3xl font-semibold mb-6 text-ink-primary">Why {PALS.plural} exist</h2>
+        <p class="text-ink-muted leading-relaxed text-balance">AI apps are good at understanding what you want. They are not built to know the rules of a filing, prove a figure against a bank balance or seal a signed document. A {PALS.singular} carries that exact part: the rules, the checks and the connection to the outside service. You keep the app you know, and it gains a job it can be trusted with.</p>
+        <p class="mt-4 text-ink-muted leading-relaxed text-balance">Every {PALS.singular} keeps as little of your data as the job allows, and says on its page exactly where your data goes.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="kinds-heading">
+      <div class="w-full max-w-content mx-auto px-6">
+        <h2 id="kinds-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">Two kinds of {PALS.singular}</h2>
+        <div class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+          {kinds.map((k) => (
+            <div class="p-8 border border-surface-subtle bg-white">
+              <h3 class="text-lg font-semibold mb-3 text-ink-primary">{k.title}</h3>
+              <p class="text-ink-muted text-sm leading-relaxed">{k.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -34,6 +67,7 @@ const how = [
             </li>
           ))}
         </ol>
+        <p class="mt-12 text-center text-sm text-ink-muted max-w-2xl mx-auto text-balance">{PALS.plural} are software, not a service. You stay responsible for the decisions, and nothing is filed, sent or signed without your approval.</p>
       </div>
     </section>
 
@@ -43,7 +77,7 @@ const how = [
         <ul class="flex flex-wrap justify-center gap-8">
           {engines.map((g) => (
             <li class="w-full md:w-[calc((100%-4rem)/3)] p-8 border border-surface-subtle bg-white flex flex-col">
-              {g.status === 'in-development' && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">In development</p>}
+              <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{g.kind === 'local' ? 'Local' : 'Online'}{g.status === 'in-development' && ' · In development'}</p>
               <h3 class="text-lg font-semibold mb-3 text-ink-primary">{g.name} {PALS.singular}</h3>
               <p class="text-ink-muted text-sm leading-relaxed mb-6">{g.summary}</p>
               <a href={engineUrl(g.slug)} class="mt-auto inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">
@@ -52,6 +86,7 @@ const how = [
             </li>
           ))}
         </ul>
+        <p class="mt-12 text-center text-ink-muted">Have a job you’d like a {PALS.singular} for? <a href="/contact/" class="text-ink-primary underline underline-offset-4 hover:text-brand-orange-text">Tell us about it</a>.</p>
       </div>
     </section>
   </main>

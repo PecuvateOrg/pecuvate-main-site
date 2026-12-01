@@ -8,11 +8,14 @@ export const engineUrl = (slug: string) => `/${PALS.path}/${slug}/`;
 export const engineHelpUrl = (slug: string, article?: string) => `/${PALS.path}/${slug}/help/${article ? `${article}/` : ''}`;
 
 export type EngineStatus = 'available' | 'in-development';
+// local: installed on the user's computer. online: hosted at <pal>.pecuvate.com.
+export type EngineKind = 'local' | 'online';
 
 export interface Engine {
   slug: string;
   name: string; // e.g. "Finance" → shown as "Finance PAL"
   status: EngineStatus;
+  kind: EngineKind;
   summary: string;
   forWho: string;
   tools: { title: string; body: string }[];
@@ -28,6 +31,7 @@ export const engines: Engine[] = [
     slug: 'finance',
     name: 'Finance',
     status: 'in-development',
+    kind: 'local',
     summary:
       'Keep your company’s books, prepare the year-end accounts and corporation tax return, and file them once you approve, by asking your AI app.',
     forWho: 'Founders and small teams who already use an AI app: UK limited companies, companies limited by guarantee, community interest companies and unincorporated clubs, filing micro-entity accounts. Not for registered charities.',
@@ -48,6 +52,7 @@ export const engines: Engine[] = [
     slug: 'pecusign',
     name: 'PecuSign',
     status: 'in-development',
+    kind: 'online',
     summary:
       'Have documents signed electronically by asking your AI app. Your AI writes the document; PecuSign collects the signatures, seals the signed copy and hands it back to you.',
     forWho: 'Organisations that send agreements, board papers or contracts for signature and want their AI app to handle it.',
