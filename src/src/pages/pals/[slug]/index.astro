@@ -67,6 +67,15 @@ const title = `${engine.name} ${PALS.singular}`;
       </section>
     )}
 
+    {!engine.faqs && (
+      <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="data-heading">
+        <div class="w-full max-w-3xl mx-auto px-6 text-center">
+          <h2 id="data-heading" class="text-3xl font-semibold mb-6 text-ink-primary">Where your data goes</h2>
+          <p class="text-ink-muted leading-relaxed text-balance">{engine.dataNote}</p>
+        </div>
+      </section>
+    )}
+
     {engine.faqs && (
       <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="faq-heading">
         <Faq items={engine.faqs} headingId="faq-heading" heading={`${title} questions`} />
@@ -76,7 +85,13 @@ const title = `${engine.name} ${PALS.singular}`;
 
     {engine.status === 'in-development' && (
       <section class="py-12 border-b border-surface-subtle bg-white">
-        <p class="text-center text-ink-primary font-medium px-6">How to connect it will appear here when the {title} is released.</p>
+        <div class="text-center px-6">
+          <p class="text-ink-primary font-medium">How to connect it will appear here when the {title} is released.</p>
+          <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <a href="/contact/" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">Tell us how you’d use it</a>
+            {engine.interim && <a href={engine.interim.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">{engine.interim.label}</a>}
+          </div>
+        </div>
       </section>
     )}
   </main>
