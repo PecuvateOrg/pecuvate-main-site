@@ -6,10 +6,10 @@ import Faq from '@/components/Faq.astro';
 import { PALS, palCards, engineUrl } from '@/lib/pals';
 
 const faqs = [
-  { q: `What is a ${PALS.singular}?`, a: `A ${PALS.singular} (Pecuvate Abstraction Layer) is an engine that runs in the background and connects to your AI. It holds the logic for one job, so you can do that job entirely through prompts.` },
+  { q: `What is a ${PALS.singular}?`, a: `${PALS.singular} is short for Pecuvate Abstraction Layer: an engine that runs in the background and connects to your AI, so you can do one job entirely through prompts.` },
   { q: `Why not just ask my AI directly?`, a: `Your AI can talk about a task, but how well, accurately and consistently it does the task depends on the logic behind its tools. ${PALS.plural} are built for AI from the start: they turn your prompt into the right steps, give consistent results and are built to use tokens efficiently.` },
   { q: `Which AI apps work with ${PALS.plural}?`, a: `AI apps that support connectors (MCP), such as Claude. Each ${PALS.singular}’s page lists the apps it works with.` },
-  { q: 'What does it cost?', a: `Start free. As you use a ${PALS.singular} more, you pay only for what you use.` },
+  { q: 'What does it cost?', a: `Start free, and pay only for what you use as you grow.` },
   { q: 'Can I add features?', a: `Yes. Each ${PALS.singular} is a small pack of features that does the core job. Add more features when you need them.` },
   { q: 'Where does my data go?', a: `A ${PALS.singular} that runs on your computer keeps your data there; it never reaches Pecuvate. An online ${PALS.singular} handles your data only for the task, and files are deleted 30 days after the task is complete unless you pay for storage. Each ${PALS.singular}’s page gives the detail.` },
   { q: 'Does anything happen without my approval?', a: 'No. Anything that sends, files or cannot be undone is shown to you first, and happens only when you confirm.' },
@@ -20,32 +20,35 @@ const faqs = [
 const statusLabel = { available: 'Available', 'in-development': 'In development', planned: 'Planned' } as const;
 const SHOWN = 3;
 const kindLabel = { local: 'Runs on your computer', online: 'Runs online' } as const;
+const cardLabel = (g: (typeof palCards)[number]) => [g.kind && kindLabel[g.kind], statusLabel[g.status]].filter(Boolean).join(' · ');
+// One label above the cards while every card shares it; per-card labels once they differ.
+const sharedLabel = new Set(palCards.map(cardLabel)).size === 1 ? cardLabel(palCards[0]) : null;
 const how = [
-  { title: `Connect a ${PALS.singular} to your AI app`, body: `Each ${PALS.singular}’s page lists the AI apps it works with, and shows how to connect it once it’s released.` },
-  { title: 'Ask for what you need', body: `Your AI app can now use the ${PALS.singular}’s tools. You ask in plain words; it does the work.` },
-  { title: 'Approve what matters', body: 'Anything that files, sends or cannot be undone is shown to you first, and happens only when you confirm.' },
+  { title: `Connect a ${PALS.singular}`, body: `Choose the job you need and connect its ${PALS.singular} to a compatible AI app.` },
+  { title: 'Describe the job', body: `Tell your AI what you want in your own words. The ${PALS.singular} gives it the tools for that job and the rules for which steps to take.` },
+  { title: 'Review and approve', body: 'Your AI shows you what it’s about to send, file or do that can’t be undone. You decide whether it goes ahead.' },
 ];
 ---
 
-<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`${PALS.plural} are engines that run in the background, so your AI can carry out real tasks from a prompt, accurately and consistently.`}>
+<BaseLayout title={`${PALS.plural} — Pecuvate`} description={`Connect a Pecuvate ${PALS.singular} to the AI tool you already use and run business tasks directly from your AI.`}>
   <SiteHeader />
   <main>
     <section class="pt-16 md:pt-24 pb-10 md:pb-12">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Do it all from your AI.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Engines that run in the background, so your AI can carry out real tasks from a prompt, accurately and consistently.</p>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Run business tasks directly from your AI.</h1>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Connect a Pecuvate {PALS.singular} to the AI tool you already use. Each {PALS.singular} runs in the background and gives your AI the tools and steps for a particular job. Send an agreement for signature, design your team’s inbox or build a booking platform around the way your business works.</p>
       </div>
     </section>
 
     <section class="pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
       <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="list-heading" class="text-3xl font-semibold mb-4 text-ink-primary text-center">The {PALS.plural}</h2>
-        <p class="text-ink-muted text-center max-w-2xl mx-auto mb-10 text-balance">PAL, short for Pecuvate Abstraction Layer, is a pack of features built to work the way AI does. Connect one to your AI and tell it what you need in your own words; the logic inside the PAL does the rest. Start free, pay as you grow.</p>
+        <h2 id="list-heading" class="sr-only">The {PALS.plural}</h2>
+        {sharedLabel && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-6 text-center">{sharedLabel}</p>}
         <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {palCards.map((g, i) => (
             <li class:list={['p-8 border border-surface-subtle bg-white flex-col', i < SHOWN ? 'flex' : 'hidden']} data-more={i >= SHOWN ? '' : undefined}>
-              <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{[g.kind && kindLabel[g.kind], statusLabel[g.status]].filter(Boolean).join(' · ')}</p>
+              {!sharedLabel && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{cardLabel(g)}</p>}
               <h3 class="text-lg font-semibold text-ink-primary">{g.name} {PALS.singular}</h3>
               {g.product && <p class="text-sm text-ink-muted">Powered by {g.product}</p>}
               <p class="mt-3 text-ink-muted text-sm leading-relaxed mb-4">{g.line}</p>
@@ -73,7 +76,15 @@ const how = [
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="how-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="what-heading">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 id="what-heading" class="text-3xl font-semibold mb-6 text-ink-primary">What is a {PALS.singular}?</h2>
+        <p class="text-ink-muted leading-relaxed text-balance">A {PALS.singular}, short for Pecuvate Abstraction Layer, is a modular engine we build for a particular business task. It brings together the tools your AI needs and the logic for using them: what information to ask for, which steps to take and when to ask for your approval.</p>
+        <p class="mt-4 text-ink-muted leading-relaxed text-balance">We design each {PALS.singular} around how AI models work, to use tokens efficiently and produce accurate, consistent results. Start with the core functions and add more as your needs grow.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="how-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="how-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">How it works</h2>
         <ol class="grid gap-8 md:grid-cols-3">
@@ -88,11 +99,11 @@ const how = [
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="faq-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="faq-heading">
       <Faq items={faqs} headingId="faq-heading" />
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="suggest-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="suggest-heading">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <h2 id="suggest-heading" class="text-3xl font-semibold mb-8 text-ink-primary">What would you like your AI app to do?</h2>
         <a href="/contact/" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">Suggest a {PALS.singular}</a>
