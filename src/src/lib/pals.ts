@@ -116,7 +116,7 @@ export interface PalCard {
 
 export const palCards: PalCard[] = ([
   { name: 'E-Sign', product: 'PecuSign', status: 'in-development', kind: 'online', slug: 'pecusign',
-    line: 'Send an agreement for signature from your AI. Review who will receive it, approve the send and get a signed copy back.',
+    line: 'Send an agreement for signature from your AI. Check who will receive it before you send it, then get a signed copy back.',
     example: 'Show me who will receive this PDF, then send it to both directors once I approve.' },
   { name: 'Finance', hidden: true, status: 'in-development', kind: 'local', slug: 'finance',
     line: 'Books kept and year-end accounts prepared by your AI.',

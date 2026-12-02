@@ -6,7 +6,6 @@ import Faq from '@/components/Faq.astro';
 import { PALS, palCards, engineUrl } from '@/lib/pals';
 
 const faqs = [
-  { q: `What is a ${PALS.singular}?`, a: `${PALS.singular} is short for Pecuvate Abstraction Layer: an engine that runs in the background and connects to your AI, so you can do one job entirely through prompts.` },
   { q: `Why not just ask my AI directly?`, a: `Your AI can talk about a task, but how well, accurately and consistently it does the task depends on the logic behind its tools. ${PALS.plural} are built for AI from the start: they turn your prompt into the right steps, give consistent results and are built to use tokens efficiently.` },
   { q: `Which AI apps work with ${PALS.plural}?`, a: `AI apps that support connectors (MCP), such as Claude. Each ${PALS.singular}’s page lists the apps it works with.` },
   { q: 'What does it cost?', a: `Start free, and pay only for what you use as you grow.` },
@@ -37,7 +36,7 @@ const how = [
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
         <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Run business tasks directly from your AI.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Connect a Pecuvate {PALS.singular} to the AI tool you already use. Each {PALS.singular} runs in the background and gives your AI the tools and steps for a particular job. Send an agreement for signature, design your team’s inbox or build a booking platform around the way your business works.</p>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Connect a Pecuvate {PALS.singular} to the AI tool you already use and describe what you need. Each {PALS.singular} runs in the background, giving your AI the tools and rules to carry out a specific job.</p>
       </div>
     </section>
 
