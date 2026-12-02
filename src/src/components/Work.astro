@@ -1,12 +1,13 @@
 ---
-import { engineUrl } from '@/lib/pals';
-
-const projects = [
-  { title: 'AI customer support that answers from your own knowledge', description: 'Replies to customers from your organisation’s own knowledge and hands over to your staff when it should.' },
-  { title: 'End-to-end e-signing, run from your AI assistant', name: 'PecuSign', description: 'Your AI assistant prepares and sends the document; it comes back signed, sealed and stored.', href: engineUrl('pecusign') },
-  { title: 'Shared inbox turned into a department to-do list', name: 'Staff Inbox', description: 'Turns shared email and platform messages into one to-do list per department. Every message has an owner, a customer’s reply reopens the task, and nothing waits on one person’s inbox.' },
-  { title: 'Booking, membership and payments in one platform', description: 'Sessions, memberships, payments, refunds and waivers in one place instead of five separate tools.' },
-  { title: 'Freelancer hiring to payroll, as one workflow', description: 'Applications, contracts, shifts and payroll as one connected flow, not a week of manual coordination.' },
+// Live systems only (owner, 2026-12-02). No organisation named: case study on request.
+const systems = [
+  { title: 'Bookings and membership', problem: 'Sessions, memberships, payments and refunds spread across separate tools that didn’t talk to each other.', built: 'One platform where members book, pay, move or cancel their sessions, and staff see every register in one place.' },
+  { title: 'Digital waivers', problem: 'Paper forms and loose PDFs, with no quick way to check who had signed.', built: 'Waivers signed online and stored against each person, so staff can see who has signed before anyone takes part.' },
+  { title: 'Freelancer workflow', problem: 'A week of emails and spreadsheets to bring each freelancer on board and pay them.', built: 'Applications, contracts, shifts and payroll as one connected flow.' },
+  { title: 'Donations and campaigns', problem: 'Fundraising forced into generic donation pages that didn’t fit the organisation’s own campaigns.', built: 'A donation platform built around its campaigns, taking payments online and thanking every supporter.' },
+  { title: 'Staff inbox', problem: 'Shared email and platform messages waiting in one person’s inbox.', built: 'One to-do list per department. Every message has an owner, and a customer’s reply reopens the task.' },
+  { title: 'Operations dashboards', problem: 'The running of the organisation spread across platforms, with no single view.', built: 'Dashboards that bring work, platforms, finances and reports into one place for the people who run it.' },
+  { title: 'AI customer support', problem: 'The same customer questions answered by hand, again and again.', built: 'An assistant that answers from the organisation’s own knowledge and hands over to staff when it should.' },
 ];
 ---
 
@@ -14,18 +15,23 @@ const projects = [
   <div class="w-full max-w-content mx-auto px-6">
 
     <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">What we’ve built</p>
-    <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">Tools we’ve built, in use every day</h2>
-    <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">Each one runs in a real organisation today. Several started inside Empowr CIC, a community interest company in our own group.</p>
+    <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-balance text-center max-w-2xl mx-auto">Systems built around how an organisation works, in use every day</h2>
+    <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed text-balance">Each one runs in a live organisation today. We built them because nothing off the shelf fitted the way it actually works.</p>
 
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-      {projects.map((p) => (
-        <div class="flex flex-col p-8 border border-surface-subtle">
-          <h3 class="text-lg font-semibold text-ink-primary">{p.title}</h3>
-          {p.name && <p class="mt-1 text-xs font-medium uppercase tracking-wider text-ink-muted">{p.name}</p>}
-          <p class="mt-3 text-ink-muted text-sm leading-relaxed">{p.description}</p>
-          {p.href && <a href={p.href} class="mt-auto pt-4 inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">View more &rarr;</a>}
-        </div>
+    <ul class="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
+      {systems.map((s) => (
+        <li class="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] flex flex-col p-8 border border-surface-subtle">
+          <h3 class="text-lg font-semibold text-ink-primary">{s.title}</h3>
+          <p class="mt-4 text-xs font-medium uppercase tracking-wider text-ink-muted">The problem</p>
+          <p class="mt-1 text-ink-muted text-sm leading-relaxed">{s.problem}</p>
+          <p class="mt-4 text-xs font-medium uppercase tracking-wider text-brand-orange-text">What we built</p>
+          <p class="mt-1 text-ink-primary text-sm leading-relaxed">{s.built}</p>
+        </li>
       ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <a href="/contact/" class="inline-flex min-h-[44px] items-center justify-center px-6 bg-ink-primary text-white font-medium hover:bg-black transition-colors duration-200">Tell us what you’re working around</a>
     </div>
 
   </div>
