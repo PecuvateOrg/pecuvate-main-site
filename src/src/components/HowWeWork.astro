@@ -1,4 +1,5 @@
 ---
+import '@/styles/line-art.css';
 // About page: how we rethink our own tools. Each story has a looping line animation (off under prefers-reduced-motion).
 const stories = [
   {
@@ -32,7 +33,7 @@ const stories = [
   <div class="w-full max-w-content mx-auto px-6">
     <div class="max-w-3xl mx-auto text-center mb-16">
       <h2 id="how-we-work" class="text-3xl font-semibold mb-4 text-ink-primary">Rethinking what we do</h2>
-      <p class="text-ink-muted leading-relaxed">The future belongs to those who can rethink what they do and how they deliver it. AI has given more people the chance to become developers and build things the way they want them to work. At Pecuvate, we build tools to solve challenges we face ourselves, and along the way we question how we have always done things and ask what we could do differently.</p>
+      <p class="text-ink-muted leading-relaxed">At Pecuvate, we build technological solutions that improve how things are done and make new ways of doing things possible.</p>
     </div>
 
     <div class="space-y-16 md:space-y-24">
@@ -92,41 +93,3 @@ const stories = [
     </div>
   </div>
 </section>
-
-<style>
-  .hww-line { fill: none; stroke: #9ca3af; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .hww-accent { fill: none; stroke: #F47C20; stroke-width: 2; stroke-linecap: round; }
-  .hww-dot { fill: #F47C20; }
-  .hww-line.hww-fill { fill: #ffffff; }
-
-  .hww-flow { stroke-dasharray: 6 8; animation: hww-dash 1.6s linear infinite; }
-  @keyframes hww-dash { to { stroke-dashoffset: -28; } }
-
-  .hww-mail { animation: hww-send 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-  .hww-mail2 { animation-delay: 2s; }
-  @keyframes hww-send { 0%, 15% { transform: translateX(0); opacity: 1; } 55% { transform: translateX(90px); opacity: 0; } 56% { transform: translateX(0); opacity: 0; } 75%, 100% { transform: translateX(0); opacity: 1; } }
-
-  .hww-row { transition: transform 0.6s; animation: hww-sort 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-  .hww-row1 { --to: 52px; } .hww-row2 { --to: -26px; } .hww-row3 { --to: -26px; }
-  @keyframes hww-sort { 0%, 40% { transform: translateY(0); } 55%, 85% { transform: translateY(var(--to)); stroke: #F47C20; } 100% { transform: translateY(0); } }
-
-  .hww-grant { stroke-dasharray: 130; stroke-dashoffset: 130; animation: hww-draw 5s ease-in-out infinite; }
-  .hww-grant2 { animation-delay: 2.5s; }
-  .hww-dot1, .hww-dot2 { opacity: 0; animation: hww-on 5s ease-in-out infinite; }
-  .hww-dot2 { animation-delay: 2.5s; }
-  @keyframes hww-draw { 0% { stroke-dashoffset: 130; } 35%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -130; } }
-  @keyframes hww-on { 0%, 30% { opacity: 0; } 40%, 70% { opacity: 1; } 85%, 100% { opacity: 0; } }
-
-  .hww-block { animation: hww-rise 5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-  .hww-b2 { animation-delay: 0.4s; } .hww-b3 { animation-delay: 0.8s; }
-  @keyframes hww-rise { 0%, 20% { transform: translateY(0); } 45%, 75% { transform: translateY(-12px); } 100% { transform: translateY(0); } }
-
-  .hww-redraw { stroke-dasharray: 340; stroke-dashoffset: 340; animation: hww-redraw 5s ease-in-out infinite; }
-  @keyframes hww-redraw { 0%, 10% { stroke-dashoffset: 340; } 50%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -340; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hww-art *, svg .hww-redraw { animation: none !important; }
-    .hww-grant, .hww-redraw { stroke-dashoffset: 0; }
-    .hww-dot1, .hww-dot2 { opacity: 1; }
-  }
-</style>
