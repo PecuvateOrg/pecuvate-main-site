@@ -4,7 +4,6 @@ import '@/styles/line-art.css';
 const reasons = [
   { id: 'fit', title: 'Built around how you work', body: 'We start from your process, not from a product’s limits, and build the system to fit it.' },
   { id: 'control', title: 'You stay in control', body: 'You decide what each tool and AI agent can see and do, and change it as roles change.' },
-  { id: 'cost', title: 'Lower running costs', body: 'We build on proven infrastructure such as Google Workspace and AWS instead of stacking subscriptions.' },
   { id: 'change', title: 'Changes when you need them', body: 'Because we build it, we can adjust it as your needs change, without waiting on a vendor’s roadmap.' },
 ];
 ---
@@ -13,7 +12,7 @@ const reasons = [
   <div class="w-full max-w-content mx-auto px-6">
     <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">Why Pecuvate</p>
     <h2 id="why-us" class="text-3xl font-semibold mb-12 text-ink-primary text-center">Technology shaped around your organisation</h2>
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-10 md:grid-cols-3">
       {reasons.map((r) => (
         <div class="text-center">
           <svg viewBox="0 0 160 100" class="hww-anim w-40 h-auto mx-auto mb-5" aria-hidden="true">
@@ -32,13 +31,6 @@ const reasons = [
               <rect x="65" y="38" width="30" height="24" rx="4" class="hww-line hww-fill" />
               <circle cx="30" cy="25" r="10" class="hww-line hww-fill" /><circle cx="130" cy="25" r="10" class="hww-line hww-fill" /><circle cx="80" cy="88" r="8" class="hww-line hww-fill" />
               <circle cx="30" cy="25" r="4" class="hww-dot hww-dot1" /><circle cx="130" cy="25" r="4" class="hww-dot hww-dot2" />
-            </>)}
-            {r.id === 'cost' && (<>
-              <line x1="20" y1="85" x2="140" y2="85" class="hww-line" />
-              <rect x="35" y="25" width="22" height="60" class="hww-line" />
-              <rect x="70" y="45" width="22" height="40" class="hww-line" />
-              <rect x="105" y="60" width="22" height="25" class="hww-line hww-block hww-b2" />
-              <path d="M46 18 C 80 20, 100 40, 118 52" class="hww-accent hww-flow" />
             </>)}
             {r.id === 'change' && (<>
               <path d="M20 70 L 140 70" class="hww-line" />
