@@ -4,7 +4,9 @@ import SiteHeader from '@/components/SiteHeader.astro';
 import Footer from '@/components/Footer.astro';
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
-const topics = ['A platform or app', 'Automation and AI', 'Operations and finance', 'PALs', 'Partnership', 'Something else'];
+// Hidden topics come back by deleting them from HIDDEN_TOPICS (owner, 2026-12-02).
+const HIDDEN_TOPICS = ['PALs'];
+const topics = ['A platform or app', 'Automation and AI', 'Operations and finance', 'PALs', 'Partnership', 'Something else'].filter((t) => !HIDDEN_TOPICS.includes(t));
 const email = 'enquiries@pecuvate.com';
 const steps = ['We read your message.', 'We reply by email with how we’d approach it.', 'If it’s a fit, we set up a short call.'];
 const input = 'w-full min-h-[48px] px-4 rounded-xl border border-brand-gray bg-surface text-base text-ink-primary placeholder:text-ink-muted/70 hover:border-ink-muted focus:bg-white focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/20 outline-none transition';
