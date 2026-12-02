@@ -3,6 +3,10 @@
 // redirect in netlify.toml from the old path (as /kits/ → /pals/ does).
 export const PALS = { plural: 'PALs', singular: 'PAL', path: 'pals' } as const;
 
+// PALs hidden from the site while the pages are developed (owner, 2026-12-02): no nav links, no sitemap
+// entries, and netlify.toml sends /pals/* to the homepage (302). To bring back: set true and remove that redirect.
+export const PALS_LIVE = false;
+
 export const enginesUrl = () => `/${PALS.path}/`;
 export const engineUrl = (slug: string) => `/${PALS.path}/${slug}/`;
 export const engineHelpUrl = (slug: string, article?: string) => `/${PALS.path}/${slug}/help/${article ? `${article}/` : ''}`;

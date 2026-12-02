@@ -4,14 +4,14 @@ const year = new Date().getFullYear();
 // TODO: Replace with approved values from Production/01-content/footer.md
 import { socialLinks } from '../lib/social';
 import { SITE_URL, blogUrl } from '../lib/blog';
-import { PALS, enginesUrl } from '../lib/pals';
+import { PALS, PALS_LIVE, enginesUrl } from '../lib/pals';
 
 const columns = [
   {
     heading: 'Explore',
     links: [
       { label: 'About', href: `${SITE_URL}/about/` },
-      { label: PALS.plural, href: `${SITE_URL}${enginesUrl()}` },
+      ...(PALS_LIVE ? [{ label: PALS.plural, href: `${SITE_URL}${enginesUrl()}` }] : []),
       { label: 'Blog', href: blogUrl() },
       { label: 'Contact', href: `${SITE_URL}/contact/` },
     ],
