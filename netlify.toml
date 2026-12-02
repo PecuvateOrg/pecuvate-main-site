@@ -82,11 +82,11 @@
   status = 301
   force  = true
 
-# PAL help pages removed 2026-12-01 (owner): one help space for all PALs is planned.
+# PAL help pages removed 2026-12-01 (owner): one help space for all PALs is planned; 302 so these paths can be reused.
 [[redirects]]
   from   = "/pals/:slug/help/*"
   to     = "/pals/:slug/"
-  status = 301
+  status = 302
 
 # Finance PAL hidden 2026-12-01 (owner) until its description is ready; 302 so it can return.
 [[redirects]]
