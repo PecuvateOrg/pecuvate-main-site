@@ -1,10 +1,9 @@
 ---
-import { PALS, engineUrl } from '@/lib/pals';
+import { engineUrl } from '@/lib/pals';
 
 const projects = [
   { title: 'AI customer support that answers from your own knowledge', description: 'Replies to customers from your organisation’s own knowledge and hands over to your staff when it should.' },
   { title: 'End-to-end e-signing, run from your AI assistant', name: 'PecuSign', description: 'Your AI assistant prepares and sends the document; it comes back signed, sealed and stored.', href: engineUrl('pecusign') },
-  { title: 'Bookkeeping and bank sync through your AI assistant', name: `Finance ${PALS.singular}`, description: 'Syncs the bank and keeps the books from the AI app you already use, with your data kept on your computer.', href: engineUrl('finance') },
   { title: 'Shared inbox turned into a department to-do list', name: 'Staff Inbox', description: 'Turns shared email and platform messages into one to-do list per department. Every message has an owner, a customer’s reply reopens the task, and nothing waits on one person’s inbox.' },
   { title: 'Booking, membership and payments in one platform', description: 'Sessions, memberships, payments, refunds and waivers in one place instead of five separate tools.' },
   { title: 'Freelancer hiring to payroll, as one workflow', description: 'Applications, contracts, shifts and payroll as one connected flow, not a week of manual coordination.' },
