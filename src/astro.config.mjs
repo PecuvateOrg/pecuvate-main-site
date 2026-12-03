@@ -10,6 +10,6 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     // Blog pages live on blog.pecuvate.com and have their own sitemap (pages/blog/sitemap.xml.ts).
-    sitemap({ filter: (page) => !page.includes('/blog/') && !page.includes('/draft-') }),
+    sitemap({ filter: (page) => !page.includes('/blog/') && !page.includes('/pals/') && !page.includes('/draft-') }),
   ],
 });

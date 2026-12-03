@@ -3,9 +3,9 @@
 // redirect in netlify.toml from the old path (as /kits/ → /pals/ does).
 export const PALS = { plural: 'PALs', singular: 'PAL', path: 'pals' } as const;
 
-// PALs section live again (owner, 2026-12-03), after being hidden from 2026-12-02 while the pages were developed.
-// To hide again: set false, add back the /pals/* → / 302 in netlify.toml and the sitemap filter in astro.config.mjs.
-export const PALS_LIVE = true;
+// Nav and footer links to /pals/ (owner, 2026-12-03: off while the page is built section by section).
+// The page itself is reachable by its URL but left out of the sitemap (astro.config.mjs) until this is true.
+export const PALS_LIVE = false;
 
 export const enginesUrl = () => `/${PALS.path}/`;
 export const engineUrl = (slug: string) => `/${PALS.path}/${slug}/`;
