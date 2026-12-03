@@ -2,7 +2,7 @@
 import '@/styles/line-art.css';
 // Homepage: why choose Pecuvate, three reasons, each with a small line animation.
 const reasons = [
-  { id: 'fit', title: 'Built around how you work', body: 'We start from your process, not from a product’s limits, and build the system to fit it.' },
+  { id: 'fit', title: 'Built around your needs', body: 'We start with the source of the need, help you identify what you truly need, then we build the systems to fit it.' },
   { id: 'control', title: 'You stay in control', body: 'You decide what each tool and AI agent can see and do, and change it as roles change.' },
   { id: 'change', title: 'Changes when you need them', body: 'Because we build it, we can adjust it as your needs change, without waiting on a vendor’s roadmap.' },
 ];
@@ -17,12 +17,11 @@ const reasons = [
         <div class="text-center">
           <svg viewBox="0 0 160 100" class="hww-anim w-40 h-auto mx-auto mb-5" aria-hidden="true">
             {r.id === 'fit' && (<>
-              <rect x="20" y="20" width="50" height="60" rx="4" class="hww-line" />
-              <rect x="90" y="20" width="50" height="60" rx="4" class="hww-line" />
-              <path d="M70 50 L90 50" class="hww-accent hww-flow" />
-              <rect x="30" y="32" width="30" height="10" rx="2" class="hww-line hww-row hww-row1" style="--to: 0px" />
-              <rect x="100" y="32" width="30" height="10" rx="2" class="hww-line hww-row" style="--to: 18px" />
-              <rect x="100" y="50" width="30" height="10" rx="2" class="hww-line hww-row" style="--to: -18px" />
+              <path d="M20 90 L140 90" class="hww-line" />
+              <rect x="35" y="66" width="40" height="22" rx="2" class="hww-line hww-fill" />
+              <rect x="85" y="66" width="40" height="22" rx="2" class="hww-line hww-fill" />
+              <rect x="60" y="42" width="40" height="22" rx="2" class="hww-accent hww-fill hww-drop" />
+              <rect x="65" y="18" width="30" height="22" rx="2" class="hww-line hww-fill hww-drop hww-drop2" />
             </>)}
             {r.id === 'control' && (<>
               <path d="M80 50 L30 25 M80 50 L130 25 M80 50 L80 90" class="hww-line" />

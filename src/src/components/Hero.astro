@@ -1,8 +1,47 @@
 ---
+import '@/styles/line-art.css';
+// Hero: four large line-art cogs, meshed in a chain, each turning the next. Paths built here; spin is CSS.
+const M = 7; // pitch radius per tooth, the same on every cog so the teeth mesh
+function gearPath(n: number) {
+  const r = M * n, tip = r + 7, root = r - 8, P = (2 * Math.PI) / n;
+  const pt = (rad: number, a: number) => `${(rad * Math.cos(a)).toFixed(1)} ${(rad * Math.sin(a)).toFixed(1)}`;
+  let d = '';
+  for (let k = 0; k < n; k++) {
+    const c = k * P;
+    d += `${k ? 'L' : 'M'}${pt(root, c - 0.5 * P)} L${pt(root, c - 0.25 * P)} L${pt(tip, c - 0.12 * P)} L${pt(tip, c + 0.12 * P)} L${pt(root, c + 0.25 * P)} `;
+  }
+  return d + 'Z';
+}
+// Chain: [teeth, angle from the previous cog in degrees]. The first cog's centre is fixed.
+const chain: [number, number][] = [[20, 0], [11, -20], [22, 18], [13, -30]];
+const cogs: { n: number; x: number; y: number; phase: number; dir: number }[] = [];
+chain.forEach(([n, deg], i) => {
+  if (i === 0) { cogs.push({ n, x: 230, y: 330, phase: 0, dir: 1 }); return; }
+  const a = cogs[i - 1], th = (deg * Math.PI) / 180, dist = M * (a.n + n);
+  const fA = ((((th - a.phase) * a.n) / (2 * Math.PI)) % 1 + 1) % 1;
+  const phase = th + Math.PI - ((0.5 - fA) * 2 * Math.PI) / n;
+  cogs.push({ n, x: a.x + dist * Math.cos(th), y: a.y + dist * Math.sin(th), phase, dir: -a.dir });
+});
+const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
 ---
 
-<section id="hero" class="min-h-[60vh] flex items-center border-b border-surface-subtle">
-  <div class="w-full max-w-content mx-auto px-6 py-16 md:py-24 flex flex-col items-center text-center">
+<section id="hero" class="relative overflow-hidden min-h-[60vh] flex items-center border-b border-surface-subtle">
+  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" class="hww-anim hero-cogs absolute inset-0 w-full h-full" aria-hidden="true">
+    {cogs.map((c, i) => (
+      <g transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`}>
+        <g class="hero-cog-in" style={`animation-delay: ${i * 150}ms`}>
+          <g class={c.dir > 0 ? 'hero-cog' : 'hero-cog hero-cog-rev'} style={`animation-duration: ${(c.n * SECONDS_PER_TOOTH).toFixed(1)}s`}>
+            <g transform={`rotate(${((c.phase * 180) / Math.PI).toFixed(2)})`}>
+              <path d={gearPath(c.n)} class={i === 3 ? 'hww-accent' : 'hww-line'} />
+              <circle r={M * c.n * 0.45} class="hww-line" />
+              <circle r="8" class={i === 3 ? 'hww-dot' : 'hww-line'} />
+            </g>
+          </g>
+        </g>
+      </g>
+    ))}
+  </svg>
+  <div class="relative w-full max-w-content mx-auto px-6 py-16 md:py-24 flex flex-col items-center text-center">
 
     <h1 class="hero-in text-[2.5rem] md:text-6xl font-semibold leading-tight text-balance max-w-3xl mb-6 text-ink-primary">
       Solutions Built to Endure
@@ -20,3 +59,12 @@
 
   </div>
 </section>
+
+<style>
+  .hero-cogs { opacity: 0.35; }
+  .hero-cog { transform-origin: 0 0; animation: hero-spin linear infinite; }
+  .hero-cog-rev { animation-direction: reverse; }
+  .hero-cog-in { animation: hero-fit 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes hero-spin { to { transform: rotate(360deg); } }
+  @keyframes hero-fit { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
