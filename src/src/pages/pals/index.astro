@@ -40,11 +40,12 @@ const how = [
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
         <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Run business tasks directly from your AI.</h1>
         <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Connect a Pecuvate {PALS.singular} to the AI tool you already use and describe what you need. Each {PALS.singular} runs in the background, giving your AI the tools and rules to carry out a specific job.</p>
+        <div class="mt-10"><a href="#choose" class="cta">Choose your {PALS.singular} <span class="cta-arrow" aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
     {show.cards && (
-<section class="pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
+<section id="choose" class="scroll-mt-24 pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="list-heading" class="sr-only">The {PALS.plural}</h2>
         {sharedLabel && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-6 text-center">{sharedLabel}</p>}
