@@ -3,7 +3,7 @@ import '@/styles/line-art.css';
 // Homepage: why choose Pecuvate, three reasons, each with a small line animation.
 const reasons = [
   { id: 'fit', title: 'Built around your needs', body: 'We start with the source, help you identify the true needs, then we build the systems to fit it.' },
-  { id: 'control', title: 'You stay in control', body: 'You decide what each tool and AI agent can see and do, and change it as roles change.' },
+  { id: 'limits', title: 'No limits on your requests', body: 'No idea is too ambitious for us. The development of AI has given us the ability to truly test the boundaries. Most ideas are now just a few tweaks away from being a practical solution. If you want it, our team will do it.' },
   { id: 'change', title: 'Changes when you need them', body: 'Because we build it, we can adjust it as your needs change, without waiting on a vendor’s roadmap.' },
 ];
 ---
@@ -23,13 +23,11 @@ const reasons = [
               <rect x="60" y="42" width="40" height="22" rx="2" class="hww-accent hww-fill hww-drop" />
               <rect x="65" y="18" width="30" height="22" rx="2" class="hww-line hww-fill hww-drop hww-drop2" />
             </>)}
-            {r.id === 'control' && (<>
-              <path d="M80 50 L30 25 M80 50 L130 25 M80 50 L80 90" class="hww-line" />
-              <path d="M80 50 L30 25" class="hww-accent hww-grant hww-grant1" />
-              <path d="M80 50 L130 25" class="hww-accent hww-grant hww-grant2" />
-              <rect x="65" y="38" width="30" height="24" rx="4" class="hww-line hww-fill" />
-              <circle cx="30" cy="25" r="10" class="hww-line hww-fill" /><circle cx="130" cy="25" r="10" class="hww-line hww-fill" /><circle cx="80" cy="88" r="8" class="hww-line hww-fill" />
-              <circle cx="30" cy="25" r="4" class="hww-dot hww-dot1" /><circle cx="130" cy="25" r="4" class="hww-dot hww-dot2" />
+            {r.id === 'limits' && (<>
+              <rect x="45" y="30" width="70" height="40" rx="4" class="hww-line hww-bound" />
+              <path d="M80 50 L148 50" class="hww-accent hww-reach" />
+              <circle cx="80" cy="50" r="4" class="hww-dot" />
+              <circle cx="148" cy="50" r="4" class="hww-dot hww-reach-dot" />
             </>)}
             {r.id === 'change' && (<>
               <path d="M20 70 L 140 70" class="hww-line" />
