@@ -33,10 +33,19 @@
   .hww-drop2 { animation-delay: 0.6s; }
   @keyframes hww-drop { 0% { transform: translateY(-30px); opacity: 0; } 25%, 80% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
 
+  /* An idea reaches past the boundary, and the boundary grows to take it in. */
+  .hww-bound { stroke-dasharray: 4 5; transform-box: fill-box; transform-origin: center; animation: hww-grow 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .hww-reach { stroke-dasharray: 70; stroke-dashoffset: 70; animation: hww-reach 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .hww-reach-dot { opacity: 0; animation: hww-reach-dot 6s ease-in-out infinite; }
+  @keyframes hww-reach { 0%, 10% { stroke-dashoffset: 70; } 40%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 70; } }
+  @keyframes hww-reach-dot { 0%, 35% { opacity: 0; } 42%, 88% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes hww-grow { 0%, 45% { transform: scale(1); } 65%, 90% { transform: scale(2.1, 1.35); stroke: #F47C20; } 100% { transform: scale(1); } }
+
   .hww-accent.hww-fill { fill: #ffffff; }
 
   @media (prefers-reduced-motion: reduce) {
     .hww-art *, svg .hww-redraw, .hww-anim * { animation: none !important; }
     .hww-grant, .hww-redraw { stroke-dashoffset: 0; }
-    .hww-dot1, .hww-dot2 { opacity: 1; }
+    .hww-dot1, .hww-dot2, .hww-reach-dot { opacity: 1; }
+    .hww-reach { stroke-dashoffset: 0; }
   }
