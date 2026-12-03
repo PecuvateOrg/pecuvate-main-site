@@ -1,28 +1,50 @@
 ---
+// Homepage: hero, why Pecuvate, live systems, contact (owner approved the draft 2026-12-03).
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Hero from '@/components/Hero.astro';
-import WhatWeDo from '@/components/WhatWeDo.astro';
-import Work from '@/components/Work.astro';
-import Areas from '@/components/Areas.astro';
-import Insights from '@/components/Insights.astro';
-import Connect from '@/components/Connect.astro';
+import WhyUs from '@/components/WhyUs.astro';
 import Footer from '@/components/Footer.astro';
 
-// Stripped back to the hero while the sections are developed (owner, 2026-12-02).
-// Switch a section back on here; nothing is deleted.
-const SHOW = { work: false, whatWeDo: false, insights: false, connect: false };
+const proof = [
+  { title: 'Shared inbox turned into a department to-do list', problem: 'Customer emails sat in personal inboxes and waited on one person.', now: 'Every message has an owner, and a customer’s reply reopens the task.' },
+  { title: 'Booking, membership and payments in one platform', problem: 'Sessions, memberships, payments and waivers ran across five separate tools.', now: 'One system handles them all, including refunds and credit.' },
+  { title: 'AI customer support from your own knowledge', problem: 'The same questions took staff time every day.', now: 'Customers get answers from the organisation’s own knowledge, and staff take over when they should.' },
+];
 ---
 
 <BaseLayout>
   <SiteHeader />
   <main>
     <Hero />
-    {SHOW.whatWeDo && <WhatWeDo />}
-    <Areas />
-    {SHOW.work && <Work />}
-    {SHOW.insights && <Insights />}
-    {SHOW.connect && <Connect />}
+    <WhyUs />
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle">
+      <div class="w-full max-w-content mx-auto px-6">
+        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">In use every day</p>
+        <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">Systems running in a live organisation</h2>
+        <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">Each one replaced a way of working that had stopped fitting.</p>
+        <div class="grid gap-6 md:grid-cols-3">
+          {proof.map((p) => (
+            <div class="flex flex-col p-8 border border-surface-subtle bg-white">
+              <h3 class="text-lg font-semibold text-ink-primary mb-4">{p.title}</h3>
+              <p class="text-xs font-medium uppercase tracking-wider text-ink-muted">Before</p>
+              <p class="text-ink-muted text-sm leading-relaxed mb-4">{p.problem}</p>
+              <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text">Now</p>
+              <p class="text-ink-muted text-sm leading-relaxed">{p.now}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-semibold mb-4 text-ink-primary">Tell us how your work runs today</h2>
+        <p class="text-ink-muted leading-relaxed mb-8">We’ll show you what could work better, and what it would take to build.</p>
+        <a href="/contact/" class="inline-flex min-h-[44px] items-center px-6 bg-ink-primary text-white text-sm font-medium hover:bg-black transition-colors duration-200">Contact us</a>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
