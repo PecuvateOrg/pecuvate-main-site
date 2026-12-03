@@ -53,3 +53,11 @@ Reuse the same SVG classes as a small shared stylesheet, so blog posts can embed
 1. Page name and URL: "What we've built" at `/built/`?
 2. The four reasons: approve or rewrite.
 3. Demo request: contact form with a pre-filled topic (no new system), OK?
+
+## "See it in action" tool pages (plan, 2026-12-03)
+
+- Each homepage "See what we've built" card gets a quiet text link, "See it in action →", to its own tool page. Start with the inbox; add the others as their pages exist.
+- Pages: `/built/inbox/`, later `/built/members/` and `/built/freelancers/`; `/built/` lists them.
+- Inbox page: problem → what we built → in action → how AI helps (staff check and send) → "If your team…" → "Request a demo" (`/contact/?topic=demo-inbox`).
+- Naming (owner, 2026-12-03): the homepage Members card names Empowr CIC; tool pages do not name it.
+- Open for owner: what "in action" shows (screenshots with demo data, a screen recording, or line-art diagrams); confirm `/built/` URLs and a "What we've built" nav link.
