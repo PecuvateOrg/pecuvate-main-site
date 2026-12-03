@@ -17,15 +17,15 @@ const columns = [
     ],
   },
   {
-    heading: 'Follow',
-    links: socialLinks.map(({ label, href }) => ({ label, href, external: true })),
-  },
-  {
     heading: 'Legal',
     links: [
       { label: 'Privacy', href: `${SITE_URL}/legal/privacy-policy` },
       { label: 'Terms', href: `${SITE_URL}/legal/terms-and-conditions` },
     ],
+  },
+  {
+    heading: 'Follow',
+    links: socialLinks.map(({ label, href }) => ({ label, href, external: true })),
   },
 ];
 ---
