@@ -41,6 +41,21 @@
   @keyframes hww-reach-dot { 0%, 35% { opacity: 0; } 42%, 88% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes hww-grow { 0%, 45% { transform: scale(1); } 65%, 90% { transform: scale(2.1, 1.35); stroke: #F47C20; } 100% { transform: scale(1); } }
 
+  /* Homepage "What we've built" rows. */
+  .pr-in { animation: pr-in 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  @keyframes pr-in { 0% { transform: translateY(-14px); opacity: 0; } 12%, 88% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+  .pr-tick { stroke-dasharray: 24; stroke-dashoffset: 24; animation: pr-tick 6s ease-out infinite; }
+  @keyframes pr-tick { 0%, 8% { stroke-dashoffset: 24; } 18%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 24; } }
+  .pr-tick-a { animation-delay: 0.4s; }
+  .pr-merge { animation: pr-merge 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  @keyframes pr-merge { 0%, 15% { transform: translate(var(--dx), var(--dy)); opacity: 1; } 45% { transform: none; opacity: 1; } 55%, 100% { transform: none; opacity: 0; } }
+  .pr-whole { opacity: 0; animation: pr-whole 6s ease-in-out infinite; }
+  @keyframes pr-whole { 0%, 42% { opacity: 0; } 55%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  .pr-link { stroke-dasharray: 40; stroke-dashoffset: 40; animation: pr-link 6s ease-in-out infinite; }
+  @keyframes pr-link { 0%, 45% { stroke-dashoffset: 40; } 65%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 40; } }
+  .pr-join { opacity: 0; animation: pr-join 6s ease-in-out infinite; }
+  @keyframes pr-join { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
   .hww-accent.hww-fill { fill: #ffffff; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -48,4 +63,7 @@
     .hww-grant, .hww-redraw { stroke-dashoffset: 0; }
     .hww-dot1, .hww-dot2, .hww-reach-dot { opacity: 1; }
     .hww-reach { stroke-dashoffset: 0; }
+    .pr-tick, .pr-link { stroke-dashoffset: 0; }
+    .pr-whole, .pr-join { opacity: 1; }
+    .pr-merge { opacity: 0; }
   }
