@@ -83,7 +83,15 @@ const how = [
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="how-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="cns-heading">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 id="cns-heading" class="text-3xl font-semibold mb-6 text-ink-primary">Every {PALS.singular} starts from your CNS</h2>
+        <p class="text-ink-muted leading-relaxed text-balance">Your CNS, or Central Nervous System, is your organisation’s knowledge organised in your own environment: what you do, how you work and where things are. Any AI app you choose can find its way around it.</p>
+        <p class="mt-4 text-ink-muted leading-relaxed text-balance">The CNS {PALS.singular} builds your CNS from the sources you already have and keeps it up to date. Every other {PALS.singular} reads from it, so your AI works from your facts, not guesses. Your CNS stays yours, and it works with any AI app, not only ours.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="how-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="how-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">How it works</h2>
         <ol class="grid gap-8 md:grid-cols-3">
@@ -98,11 +106,11 @@ const how = [
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="faq-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="faq-heading">
       <Faq items={faqs} headingId="faq-heading" />
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="suggest-heading">
+    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="suggest-heading">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <h2 id="suggest-heading" class="text-3xl font-semibold mb-8 text-ink-primary">What would you like your AI app to do?</h2>
         <a href="/contact/" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">Suggest a {PALS.singular}</a>

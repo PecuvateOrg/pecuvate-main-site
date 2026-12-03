@@ -3,9 +3,9 @@
 // redirect in netlify.toml from the old path (as /kits/ → /pals/ does).
 export const PALS = { plural: 'PALs', singular: 'PAL', path: 'pals' } as const;
 
-// PALs hidden from the site while the pages are developed (owner, 2026-12-02): no nav links, no sitemap
-// entries, and netlify.toml sends /pals/* to the homepage (302). To bring back: set true and remove that redirect.
-export const PALS_LIVE = false;
+// PALs section live again (owner, 2026-12-03), after being hidden from 2026-12-02 while the pages were developed.
+// To hide again: set false, add back the /pals/* → / 302 in netlify.toml and the sitemap filter in astro.config.mjs.
+export const PALS_LIVE = true;
 
 export const enginesUrl = () => `/${PALS.path}/`;
 export const engineUrl = (slug: string) => `/${PALS.path}/${slug}/`;
@@ -108,6 +108,10 @@ export interface PalCard {
 }
 
 export const palCards: PalCard[] = ([
+  // The foundation every other PAL reads (owner, 2026-12-03). Wording is a draft for owner approval.
+  { name: 'CNS', status: 'in-development', kind: 'local',
+    line: 'Organise your organisation’s knowledge in your own environment, so any AI app you choose can find its way around it. Every other PAL builds on it.',
+    example: 'Set up our CNS from our shared drive and show me the page map before you write anything.' },
   { name: 'E-Sign', product: 'PecuSign', status: 'in-development', kind: 'online', slug: 'pecusign',
     line: 'Send an agreement for signature from your AI. Check who will receive it before you send it, then get a signed copy back.',
     example: 'Show me who will receive this PDF, then send it to both directors once I approve.' },
