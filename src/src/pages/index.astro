@@ -7,9 +7,9 @@ import WhyUs from '@/components/WhyUs.astro';
 import Footer from '@/components/Footer.astro';
 
 const proof = [
-  { title: 'Shared inbox turned into a department to-do list', problem: 'Customer emails sat in personal inboxes and waited on one person.', now: 'Every message has an owner, and a customer’s reply reopens the task.' },
-  { title: 'Booking, membership and payments in one platform', problem: 'Sessions, memberships, payments and waivers ran across five separate tools.', now: 'One system handles them all, including refunds and credit.' },
-  { title: 'AI customer support from your own knowledge', problem: 'The same questions took staff time every day.', now: 'Customers get answers from the organisation’s own knowledge, and staff take over when they should.' },
+  { id: 'inbox', title: 'An inbox built around how we work', body: 'Still powered by Google’s tools, but organised the way we work and opened from our own dashboard, which we also built to suit our needs.' },
+  { id: 'members', title: 'A Members platform for complex bookings', body: 'Built to handle the complex booking needs of our social enterprise, Empowr CIC, in one place.' },
+  { id: 'freelance', title: 'Freelancer onboarding and payments, automated', body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.' },
 ];
 ---
 
@@ -24,14 +24,41 @@ const proof = [
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">Still need convincing?</p>
         <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">See what we’ve built</h2>
         <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">Each one built to improve or provide a new way of working that had stopped fitting.</p>
-        <div class="grid gap-6 md:grid-cols-3">
-          {proof.map((p) => (
-            <div class="flex flex-col p-8 border border-surface-subtle bg-white">
-              <h3 class="text-lg font-semibold text-ink-primary mb-4">{p.title}</h3>
-              <p class="text-xs font-medium uppercase tracking-wider text-ink-muted">Before</p>
-              <p class="text-ink-muted text-sm leading-relaxed mb-4">{p.problem}</p>
-              <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text">Now</p>
-              <p class="text-ink-muted text-sm leading-relaxed">{p.now}</p>
+        <div class="grid gap-14 md:gap-20 max-w-4xl mx-auto">
+          {proof.map((p, i) => (
+            <div class="grid gap-6 md:grid-cols-2 md:gap-14 items-center">
+              <svg viewBox="0 0 240 150" class:list={['hww-anim w-full max-w-xs mx-auto', i % 2 === 1 && 'md:order-2']} aria-hidden="true">
+                {p.id === 'inbox' && (<>
+                  <rect x="40" y="15" width="160" height="120" rx="6" class="hww-line hww-fill" />
+                  {[0, 1, 2].map((k) => (<>
+                    <rect x="55" y={32 + k * 32} width="100" height="20" rx="3" class="hww-line hww-fill pr-in" style={`animation-delay: ${k * 0.5}s`} />
+                    <path d={`M168 ${42 + k * 32} l5 5 l10 -10`} class="hww-accent pr-tick" style={`animation-delay: ${1.6 + k * 0.5}s`} />
+                  </>))}
+                </>)}
+                {p.id === 'members' && (<>
+                  <rect x="70" y="40" width="100" height="70" rx="6" class="hww-accent hww-fill pr-whole" />
+                  <path d="M70 58 H170 M103 58 V110 M137 58 V110 M70 84 H170" class="hww-line pr-whole" />
+                  <rect x="108" y="63" width="24" height="16" rx="2" class="hww-dot pr-whole" />
+                  {[[-60, -25], [55, -30], [-55, 30], [60, 28], [0, -45]].map(([dx, dy], k) => (
+                    <rect x={100 + (k % 3) * 0} y="62" width="40" height="26" rx="3" class="hww-line hww-fill pr-merge" style={`--dx: ${dx}px; --dy: ${dy}px; animation-delay: ${k * 0.08}s`} />
+                  ))}
+                </>)}
+                {p.id === 'freelance' && (<>
+                  <rect x="25" y="30" width="60" height="80" rx="4" class="hww-line hww-fill" />
+                  <path d="M37 50 H73 M37 62 H73 M37 74 H60" class="hww-line" />
+                  <path d="M45 92 l7 7 l14 -14" class="hww-accent pr-tick pr-tick-a" />
+                  <path d="M90 70 H135" class="hww-accent hww-flow" />
+                  <path d="M160 45 L200 40 L215 80 L175 105 L160 45 M200 40 L175 105" class="hww-line" />
+                  <circle cx="160" cy="45" r="6" class="hww-line hww-fill" /><circle cx="200" cy="40" r="6" class="hww-line hww-fill" />
+                  <circle cx="215" cy="80" r="6" class="hww-line hww-fill" /><circle cx="175" cy="105" r="6" class="hww-line hww-fill" />
+                  <path d="M145 75 L160 45 M145 75 L175 105" class="hww-accent pr-link" />
+                  <circle cx="145" cy="75" r="6" class="hww-dot pr-join" />
+                </>)}
+              </svg>
+              <div class:list={['text-center md:text-left', i % 2 === 1 && 'md:order-1']}>
+                <h3 class="text-xl font-semibold text-ink-primary mb-3">{p.title}</h3>
+                <p class="text-ink-muted leading-relaxed">{p.body}</p>
+              </div>
             </div>
           ))}
         </div>
