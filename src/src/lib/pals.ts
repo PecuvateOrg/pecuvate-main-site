@@ -59,6 +59,8 @@ const allEngines: Engine[] = [
   {
     slug: 'pecusign',
     name: 'E-Sign',
+    // Page off while the PALs overview is built section by section (owner, 2026-12-03).
+    hidden: true,
     status: 'in-development',
     kind: 'online',
     summary:
