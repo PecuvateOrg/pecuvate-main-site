@@ -8,6 +8,13 @@
 
 # Blog: served at blog.pecuvate.com (a domain alias on this site) from the /blog/
 # pages in this build. Rules match top-down; the first match wins.
+# The blog host has its own robots.txt (dist/blog/robots.txt), listing its own sitemap.
+[[redirects]]
+  from   = "https://blog.pecuvate.com/robots.txt"
+  to     = "/blog/robots.txt"
+  status = 200
+  force  = true
+
 [[redirects]]
   from   = "https://blog.pecuvate.com/"
   to     = "/blog/"
@@ -68,6 +75,9 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Allowed origins: Turnstile (contact form), Google Fonts, LegalHub (proxied /legal/ pages).
+    # 'unsafe-inline' covers Astro's inline scripts and JSON-LD. Add any new third party here.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://legalhub.pecuvate.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://legalhub.pecuvate.com; font-src 'self' data: https://fonts.gstatic.com https://legalhub.pecuvate.com; img-src 'self' data: https:; connect-src 'self' https://legalhub.pecuvate.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
 # Kits became Gears on 2026-11-08 and Gears became PALs on 2026-11-28 (public name lives in src/src/lib/pals.ts).
 [[redirects]]
