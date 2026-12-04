@@ -16,7 +16,7 @@ const { posts } = Astro.props;
       <p class="text-xs text-ink-muted flex flex-wrap items-center gap-x-3">
         <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
         {post.data.pillars.map((slug) => (
-          <a href={categoryUrl(slug)} class="inline-flex items-center min-h-[44px] hover:text-brand-orange-text">{pillarLabel(getPillar(slug))}</a>
+          <a href={categoryUrl(slug)} class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-brand-orange-text">{pillarLabel(getPillar(slug))}</a>
         ))}
       </p>
       <a href={postUrl(post.id)} class="group block">

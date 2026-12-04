@@ -6,7 +6,7 @@ author: "Shaun Barnett"
 originalUrl: "https://medium.com/@pecuvate.shaun/all-this-technology-and-were-still-doing-the-same-six-things-ef6d83018638"
 ---
 
-### I. A Simple Observation
+## I. A Simple Observation
 
 For all its complexity, technology has always been about the same few things. Every new material, mechanism, or method eventually reduces to a familiar purpose — **to make something easier, faster, safer, or more possible for human beings**.
 
@@ -18,7 +18,7 @@ Every tool, every invention, every system we’ve ever built has simply helped u
 
 **Technology evolves. Human nature doesn’t.**
 
-#### 1\. Communicate
+### 1\. Communicate
 
 Every advancement in communication has addressed the same challenge: **moving information from one mind to another**.
 
@@ -28,7 +28,7 @@ AI now interprets language, tone, and emotion — but the purpose remains th
 
 The tools change. The underlying function remains constant — **expanding the speed, clarity, and reach of information exchange**.
 
-#### 2\. Create
+### 2\. Create
 
 To create is to turn intent into form.
 
@@ -40,7 +40,7 @@ Creation technologies extend capability to turn an idea into a usable form. They
 
 Technology continues to widen the range of what’s possible to produce.
 
-#### 3\. Express
+### 3\. Express
 
 Humans have always sought ways to represent what they think or feel.
 
@@ -50,7 +50,7 @@ Each translated inner experience into something others could perceive.
 
 The mediums evolve, but expression technology serves the same purpose: to record and distribute perspective, allowing ideas and identity to travel beyond the individual.
 
-#### 4\. Secure
+### 4\. Secure
 
 The effort to survive has always depended on creating stability and protection.
 
@@ -60,7 +60,7 @@ Fire and shelter met physical needs. Agriculture secured food supply. Medicine s
 
 The constant has been the drive to make life more predictable and less vulnerable. Each generation’s security technology increases control over risk — whatever form that risk takes.
 
-#### 5\. Travel
+### 5\. Travel
 
 To move is to connect places, resources, and opportunities.
 
@@ -70,7 +70,7 @@ The evolution of transport technology has continually reduced distance and time,
 
 The ability to explore, trade, or migrate are results of this constant pursuit of better movement.
 
-#### 6\. Transact
+### 6\. Transact
 
 As soon as value could be exchanged, humans began improving the process.
 
@@ -80,7 +80,7 @@ Each stage focused on reducing friction — how quickly, safely, and reliabl
 
 Transaction technology is the infrastructure that enables value to flow.
 
-### VII. The Continuity of Being Human
+## VII. The Continuity of Being Human
 
 Viewed from a distance and across thousands of inventions, the story of technology is a steady refinement of the same six core needs.
 
