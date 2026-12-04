@@ -35,11 +35,21 @@
 section[id] { scroll-margin-top: 4.5rem; }
 
 /* Primary call to action: orange button (text-safe orange, 5:1 with white), slightly rounded; on hover it turns dark, the arrow nudges and an orange line draws across. */
-.cta { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.75rem; border-radius: 0.5rem; background: theme('colors.brand.orange-text'); color: #fff; font-size: 0.95rem; font-weight: 500; overflow: hidden; transition: background-color 0.2s; }
+/* Buttons (brand kit UI house style): .cta = the one main action per view, .btn-outline = everything else. Same height, radius, padding and type. */
+.cta { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 52px; padding: 0 1.75rem; border-radius: 0.75rem; background: theme('colors.brand.orange-text'); color: #fff; font-size: 0.95rem; font-weight: 500; overflow: hidden; transition: background-color 0.2s; }
 .cta::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: theme('colors.brand.orange'); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .cta-arrow { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .cta:hover { background: theme('colors.ink.primary'); }
 .cta:hover::after, .cta:focus-visible::after { transform: scaleX(1); }
 .cta:hover .cta-arrow, .cta:focus-visible .cta-arrow { transform: translateX(4px); }
 .cta:focus-visible { outline: 3px solid theme('colors.brand.orange'); outline-offset: 3px; }
+.btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 52px; padding: 0 1.75rem; border-radius: 0.75rem; border: 1px solid theme('colors.ink.primary'); color: theme('colors.ink.primary'); font-size: 0.95rem; font-weight: 500; transition: background-color 0.2s, color 0.2s; }
+.btn-outline:hover { background: theme('colors.ink.primary'); color: #fff; }
+.btn-outline:focus-visible { outline: 3px solid theme('colors.brand.orange'); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .cta::after, .cta-arrow { transition: none; } }
+
+/* Blog post cards (brand kit: white card, subtle border, rounded-2xl). */
+.post-card { background: #fff; border: 1px solid theme('colors.surface.subtle'); border-radius: 1rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.post-card:hover { border-color: theme('colors.brand.orange'); box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.12); }
+.post-card:hover .cta-arrow { transform: translateX(4px); }
+.post-card:focus-visible { outline: 3px solid theme('colors.brand.orange'); outline-offset: 3px; }

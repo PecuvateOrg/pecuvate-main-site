@@ -18,3 +18,8 @@ export async function getPublishedPosts() {
 export function formatDate(date: Date) {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
+
+// Reading time at ~220 words a minute, never under 1.
+export function readingMinutes(body = '') {
+  return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220));
+}

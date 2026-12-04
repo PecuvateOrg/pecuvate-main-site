@@ -1,6 +1,6 @@
 ---
 title: "All This Technology, and We’re Still Doing the Same Six Things"
-description: " I. A Simple Observation For all its complexity, technology has always been about the same few things. Every new material, mechanism, or method eventually reduces to a familiar purpose — to make something easier, faster, safer, or more possible for human beings."
+description: "For all its complexity, technology has always been about the same few things. Every new material, mechanism, or method eventually reduces to a familiar purpose — to make something easier, faster, safer, or more possible for human beings."
 pubDate: 2025-10-25
 author: "Shaun Barnett"
 originalUrl: "https://medium.com/@pecuvate.shaun/all-this-technology-and-were-still-doing-the-same-six-things-ef6d83018638"
