@@ -46,11 +46,11 @@ const columns = [
       </div>
 
       <!-- Link columns -->
-      <div class="grid grid-cols-3 gap-6 md:contents">
+      <div class="grid grid-cols-2 gap-6 md:contents">
         {columns.map(({ heading, links }) => (
-          <nav aria-label={heading}>
+          <nav aria-label={heading} class={heading === 'Follow' ? 'col-span-2 md:col-span-1' : undefined}>
             <h2 class="text-xs font-medium uppercase tracking-wider text-ink-primary">{heading}</h2>
-            <ul class={heading === 'Follow' ? 'mt-2 flex flex-wrap md:flex-nowrap -ml-3' : 'mt-2'}>
+            <ul class={heading === 'Follow' ? 'mt-2 flex -ml-3' : 'mt-2'}>
               {links.map((link) => (
                 <li>
                   <a

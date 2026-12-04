@@ -76,7 +76,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
           </div>
           <div id="captcha-box" class="flex justify-center"></div>
           <p id="form-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 rounded-lg px-4 py-3"></p>
-          <button type="submit" class="w-full min-h-[52px] rounded-xl bg-brand-orange-text text-white font-semibold hover:bg-ink-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange/40 transition-colors duration-200 disabled:opacity-60">Send message →</button>
+          <button type="submit" class="cta w-full disabled:opacity-60">Send message <span class="cta-arrow" aria-hidden="true">→</span></button>
           <p class="text-xs text-ink-muted text-center">
             We use your details only to reply to you. See our <a href="/legal/privacy-policy" class="underline hover:text-ink-primary">privacy policy</a>.
           </p>
@@ -171,7 +171,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
       }
       if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
       button.disabled = false;
-      button.textContent = 'Send message →';
+      button.innerHTML = 'Send message <span class="cta-arrow" aria-hidden="true">→</span>';
     });
   })();
 </script>

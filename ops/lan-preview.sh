@@ -23,6 +23,8 @@ NODE_MAJOR="$(sed -n 's/^ *NODE_VERSION *= *"\([0-9]*\).*/\1/p' "$REPO/netlify.t
 cd "$REPO/src"
 echo "lan-preview: installing (frozen lockfile, as Netlify does)..."
 pnpm install --frozen-lockfile
+export PUBLIC_SITE_URL="http://${LAN_IP}:${PORT}" PUBLIC_BLOG_URL="http://${LAN_IP}:${PORT}/blog"
+echo "lan-preview: links point at the preview (${PUBLIC_SITE_URL})"
 echo "lan-preview: building on Node ${NODE_MAJOR} (Netlify's version)..."
 npx -y "node@${NODE_MAJOR}" node_modules/astro/bin/astro.mjs build
 echo
