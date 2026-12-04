@@ -7,9 +7,9 @@ import WhyUs from '@/components/WhyUs.astro';
 import Footer from '@/components/Footer.astro';
 
 const proof = [
-  { id: 'inbox', title: 'An inbox built around how we work', body: 'Still powered by Google’s tools, but organised the way we work and opened from our own dashboard, which we also built to suit our needs.' },
-  { id: 'members', title: 'A Members platform for complex bookings', body: 'Built to handle the complex booking needs of our social enterprise, Empowr CIC, in one place.' },
-  { id: 'freelance', title: 'Freelancer onboarding and payments, automated', body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.' },
+  { id: 'inbox', title: 'An inbox built around how we work', body: 'We designed our own email interface around how we actually work, keeping Google’s suite of tools as the engine underneath. It opens from our own dashboard, which we also built to suit our needs.' },
+  { id: 'members', title: 'A tailored members booking system', body: 'Built for a social enterprise with complex booking needs: recurring sessions, memberships, households, waivers and credit. Everything runs in one system, from the booking to the check-in at the door.' },
+  { id: 'freelance', title: 'A freelancer onboarding & management system', body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.' },
 ];
 ---
 
@@ -24,10 +24,10 @@ const proof = [
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">Still need convincing?</p>
         <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">See what we’ve built</h2>
         <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">Each one built to improve or provide a new way of working that had stopped fitting.</p>
-        <div class="grid gap-14 md:gap-20 max-w-4xl mx-auto">
-          {proof.map((p, i) => (
-            <div class="grid gap-6 md:grid-cols-2 md:gap-14 items-center">
-              <svg viewBox="0 0 240 150" class:list={['hww-anim w-full max-w-xs mx-auto', i % 2 === 1 && 'md:order-2']} aria-hidden="true">
+        <div class="grid gap-x-10 gap-y-10 md:gap-y-2 md:grid-cols-3">
+          {proof.map((p) => (
+            <div class="text-center grid gap-2 md:row-span-3 md:grid-rows-subgrid">
+              <svg viewBox="0 0 240 150" class="pr-static w-56 h-auto mx-auto mb-5" aria-hidden="true">
                 {p.id === 'inbox' && (<>
                   <rect x="40" y="15" width="160" height="120" rx="6" class="hww-line hww-fill" />
                   {[0, 1, 2].map((k) => (<>
@@ -44,21 +44,18 @@ const proof = [
                   ))}
                 </>)}
                 {p.id === 'freelance' && (<>
-                  <rect x="25" y="30" width="60" height="80" rx="4" class="hww-line hww-fill" />
-                  <path d="M37 50 H73 M37 62 H73 M37 74 H60" class="hww-line" />
-                  <path d="M45 92 l7 7 l14 -14" class="hww-accent pr-tick pr-tick-a" />
-                  <path d="M90 70 H135" class="hww-accent hww-flow" />
-                  <path d="M160 45 L200 40 L215 80 L175 105 L160 45 M200 40 L175 105" class="hww-line" />
-                  <circle cx="160" cy="45" r="6" class="hww-line hww-fill" /><circle cx="200" cy="40" r="6" class="hww-line hww-fill" />
-                  <circle cx="215" cy="80" r="6" class="hww-line hww-fill" /><circle cx="175" cy="105" r="6" class="hww-line hww-fill" />
-                  <path d="M145 75 L160 45 M145 75 L175 105" class="hww-accent pr-link" />
-                  <circle cx="145" cy="75" r="6" class="hww-dot pr-join" />
+                  <circle cx="28" cy="62" r="9" class="hww-line hww-fill" />
+                  <path d="M14 92 C14 76, 42 76, 42 92" class="hww-line" />
+                  <path d="M52 80 H215" class="hww-line" />
+                  {[90, 145, 200].map((x, k) => (<>
+                    <circle cx={x} cy="80" r="13" class="hww-line hww-fill" />
+                    <path d={`M${x - 6} 80 l4 4 l8 -8`} class="hww-accent pr-step" style={`animation-delay: ${0.9 + k * 0.9}s`} />
+                  </>))}
+                  <circle cx="52" cy="80" r="5" class="hww-dot pr-travel" />
                 </>)}
               </svg>
-              <div class:list={['text-center md:text-left', i % 2 === 1 && 'md:order-1']}>
-                <h3 class="text-xl font-semibold text-ink-primary mb-3">{p.title}</h3>
-                <p class="text-ink-muted leading-relaxed">{p.body}</p>
-              </div>
+              <h3 class="text-lg font-semibold text-ink-primary self-start">{p.title}</h3>
+              <p class="text-ink-muted text-sm leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>

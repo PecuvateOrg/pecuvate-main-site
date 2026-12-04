@@ -56,6 +56,24 @@
   .pr-join { opacity: 0; animation: pr-join 6s ease-in-out infinite; }
   @keyframes pr-join { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
 
+  /* Freelancer: a person moves from interest through onboarding to paid; each step ticks as they pass. */
+  .pr-travel { animation: pr-travel 6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  @keyframes pr-travel { 0%, 5% { transform: translateX(0); opacity: 1; } 55%, 85% { transform: translateX(148px); opacity: 1; } 95%, 100% { transform: translateX(148px); opacity: 0; } }
+  .pr-step { stroke-dasharray: 20; stroke-dashoffset: 20; animation: pr-step 6s ease-out infinite; }
+  @keyframes pr-step { 0% { stroke-dashoffset: 20; } 8%, 70% { stroke-dashoffset: 0; } 80%, 100% { stroke-dashoffset: 20; } }
+
+  /* Static use (homepage built section): each picture shows its finished frame. */
+  .pr-static * { animation: none !important; }
+  .pr-static .pr-tick, .pr-static .pr-link, .pr-static .pr-step { stroke-dashoffset: 0; }
+  .pr-static .pr-whole, .pr-static .pr-join { opacity: 1; }
+  .pr-static .pr-merge { opacity: 0; }
+  .pr-static .pr-travel { display: none; }
+
+  /* Grows with you: new pieces rise from the base line, one after another. */
+  .hww-grow-in { transform-box: fill-box; transform-origin: bottom; animation: hww-grow-in 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .hww-grow-in2 { animation-delay: 0.8s; }
+  @keyframes hww-grow-in { 0%, 10% { transform: scaleY(0); } 30%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+
   .hww-accent.hww-fill { fill: #ffffff; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -63,7 +81,7 @@
     .hww-grant, .hww-redraw { stroke-dashoffset: 0; }
     .hww-dot1, .hww-dot2, .hww-reach-dot { opacity: 1; }
     .hww-reach { stroke-dashoffset: 0; }
-    .pr-tick, .pr-link { stroke-dashoffset: 0; }
+    .pr-tick, .pr-link, .pr-step { stroke-dashoffset: 0; }
     .pr-whole, .pr-join { opacity: 1; }
     .pr-merge { opacity: 0; }
   }
