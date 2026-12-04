@@ -1,60 +1,112 @@
 ---
+// About: the narrative behind Pecuvate, told as a story rather than a statement list.
+// Sources: CNS identity/history.md (founding question), operations/public-positioning.md
+// (copy rules: no BFG/OS language, Empowr disclosed), and the founder's draft
+// "Rethinking Everyday Work with AI" (Notion Content Library, PEC-26).
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
-import Connect from '@/components/Connect.astro';
 import Footer from '@/components/Footer.astro';
 import { postUrl } from '@/lib/blog';
 
-const principles = [
-  { label: 'Innovative thinking', description: 'Most people accept how things work. We ask why they work that way, and how the problem could be approached completely differently.' },
-  { label: 'The right resource', description: 'We don’t start with a tool. We find the right solution for the task, then the right resource for the solution, whether that’s software, automation, AI or a better process.' },
+const builtForUs = [
+  { title: 'An inbox shaped around our team', body: 'We brought Gmail into our own dashboard using Google’s infrastructure. Google handles the email; we decide how the inbox works. When something is hard to find, the people who use it describe the change, and we use AI to make it.' },
+  { title: 'AI agents with the right access', body: 'Our own MCP server connects our internal tools to the dashboard, so we decide how our AI apps work with it: what each person’s agent can see, which tools it can use, and what it can do on their behalf.' },
+  { title: 'Infrastructure we can draw on', body: 'AWS once felt out of reach. With AI’s help we have built internal tools on it for less than the systems they replaced, and we can now build what the team needs, when it needs it.' },
+];
+
+const beliefs = [
+  { label: 'Question the way it’s done', description: 'Most problems persist because we keep looking at them the same way. We ask why the work is done as it is, and how it could be done differently.' },
+  { label: 'The right resource for the job', description: 'We don’t start with a tool. We find the right solution for the task, then the right resource for the solution, whether that’s software, automation, AI or a better process.' },
   { label: 'Built to last', description: 'A solution should keep working without constant attention, pay its way, and stay relevant as things change.' },
 ];
 ---
 
-<BaseLayout title="About — Pecuvate" description="Pecuvate’s mission and philosophy: inventing solutions that improve, enable or create new ways of doing things.">
+<BaseLayout title="About — Pecuvate" description="Why Pecuvate exists: we start with how the work is done, question it, and build the technology that makes it better.">
   <SiteHeader />
   <main>
 
+    <!-- 1. Opening: the one idea -->
     <section class="py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">About Pecuvate</p>
+        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-4">About Pecuvate</p>
         <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Not What You Use But How You Use It.</h1>
-        <p class="mt-6 text-lg text-ink-muted leading-relaxed">Technology keeps changing what is possible. The question is no longer which tool can solve a problem, but how the problem itself can be rethought using the tools and resources available to us.</p>
+        <p class="mt-6 text-xl md:text-2xl font-medium text-ink-primary text-balance">We build technology around the way people work.</p>
+        <p class="mt-4 text-lg text-ink-muted leading-relaxed">We start with the things people do every day and ask why they do them that way. Sometimes a familiar tool can do more than anyone has asked of it. Sometimes understanding the problem gives us a reason to build something new.</p>
       </div>
     </section>
 
+    <!-- 2. Where it started -->
     <section class="py-16 md:py-24 border-b border-surface-subtle bg-white">
-      <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <h2 class="text-xs font-medium uppercase tracking-wider text-ink-muted mb-4">Our mission</h2>
-        <p class="text-2xl md:text-3xl font-semibold leading-snug text-ink-primary text-balance">To invent solutions that improve, enable, or create new ways of doing things through the combination of innovative thinking and intelligent application of technology.</p>
+      <div class="w-full max-w-2xl mx-auto px-6">
+        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-4">Where it started</p>
+        <h2 class="text-3xl font-semibold leading-tight text-ink-primary mb-6">Technology used in ways it was never meant for</h2>
+        <div class="space-y-5 text-ink-muted leading-relaxed text-lg">
+          <p>Pecuvate began with an observation. All over the world, people were solving problems by combining fresh thinking with technology, often using it in ways it was never designed for.</p>
+          <p>The tool was rarely the breakthrough. The breakthrough was looking at the problem differently. So we set out to help people, businesses and organisations do the same: rethink the problem first, then apply the technology that fits.</p>
+          <p>AI has made that easier than ever. More people can now build things the way they want them to work, and the future belongs to those who can rethink what they do and how they deliver it.</p>
+        </div>
       </div>
     </section>
 
+    <!-- 3. Proof: we do it to ourselves first -->
     <section class="py-16 md:py-24 border-b border-surface-subtle">
-      <div class="w-full max-w-content mx-auto px-6 text-center">
-        <h2 class="text-3xl font-semibold mb-4 text-ink-primary">Our philosophy</h2>
-        <p class="text-ink-muted max-w-2xl mx-auto mb-12 leading-relaxed">Three ideas sit behind everything we make.</p>
-        <div class="grid gap-8 md:grid-cols-3">
-          {principles.map((p) => (
-            <div class="border-t-2 border-brand-orange pt-6">
-              <h3 class="text-lg font-semibold mb-2 text-ink-primary">{p.label}</h3>
-              <p class="text-ink-muted text-sm leading-relaxed">{p.description}</p>
+      <div class="w-full max-w-content mx-auto px-6">
+        <div class="max-w-2xl mx-auto text-center mb-12">
+          <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-4">We start with our own work</p>
+          <h2 class="text-3xl font-semibold leading-tight text-ink-primary mb-4">We build tools for the challenges we face ourselves</h2>
+          <p class="text-ink-muted leading-relaxed">Along the way, we question how we’ve always done things and ask what we could do differently. A few examples from our own business:</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          {builtForUs.map((b) => (
+            <div class="bg-white rounded-2xl border border-surface-subtle p-6 md:p-8">
+              <h3 class="text-lg font-semibold text-ink-primary mb-3">{b.title}</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">{b.body}</p>
             </div>
           ))}
         </div>
-        <div class="mt-12"><a href={postUrl('not-what-we-use-but-how-we-use-it')} class="inline-flex min-h-[44px] items-center text-sm text-brand-orange-text hover:underline">Read: Not What We Use — But How We Use It &rarr;</a></div>
+        <p class="max-w-2xl mx-auto text-center text-ink-muted leading-relaxed mt-12">The same approach runs the platforms we have built for Empowr CIC, a social enterprise in our group: bookings, memberships and freelancer onboarding, each designed around how its team actually works.</p>
       </div>
     </section>
 
+    <!-- 4. What we believe -->
     <section class="py-16 md:py-24 border-b border-surface-subtle bg-white">
-      <div class="w-full max-w-3xl mx-auto px-6 text-center">
-        <h2 class="text-xs font-medium uppercase tracking-wider text-ink-muted mb-4">Our vision</h2>
-        <p class="text-2xl md:text-3xl font-semibold leading-snug text-ink-primary text-balance">A world where technological progress works to support the sustainable growth and development of humanity.</p>
+      <div class="w-full max-w-content mx-auto px-6 text-center">
+        <h2 class="text-3xl font-semibold mb-12 text-ink-primary">What we believe</h2>
+        <div class="grid gap-8 md:grid-cols-3 text-left">
+          {beliefs.map((p) => (
+            <div class="border-t-2 border-brand-orange pt-6">
+              <h3 class="text-lg font-semibold text-ink-primary mb-3">{p.label}</h3>
+              <p class="text-ink-muted leading-relaxed">{p.description}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-12"><a href={postUrl('not-what-we-use-but-how-we-use-it')} class="inline-flex min-h-[44px] items-center text-sm font-medium text-brand-orange-text hover:underline">Read: Not What We Use — But How We Use It &rarr;</a></div>
       </div>
     </section>
 
-    <Connect />
+    <!-- 5. Mission and vision, together -->
+    <section class="py-16 md:py-24 border-b border-surface-subtle">
+      <div class="w-full max-w-content mx-auto px-6 grid gap-12 md:grid-cols-2">
+        <div>
+          <h2 class="text-xs font-medium uppercase tracking-wider text-ink-muted mb-4">Our mission</h2>
+          <p class="text-xl md:text-2xl font-semibold leading-snug text-ink-primary text-balance">To invent solutions that improve, enable, or create new ways of doing things through the combination of innovative thinking and intelligent application of technology.</p>
+        </div>
+        <div>
+          <h2 class="text-xs font-medium uppercase tracking-wider text-ink-muted mb-4">Our vision</h2>
+          <p class="text-xl md:text-2xl font-semibold leading-snug text-ink-primary text-balance">A world where technological progress works to support the sustainable growth and development of humanity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Close -->
+    <section class="py-16 md:py-24">
+      <div class="w-full max-w-2xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-balance">Tell us how your work runs today</h2>
+        <p class="text-ink-muted leading-relaxed mb-8">We bring an understanding of the work, a willingness to question how it’s done, and the technical ability to build what would make it better.</p>
+        <a href="/contact/" class="cta">Get in touch <span class="cta-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
   </main>
   <Footer />
 </BaseLayout>
