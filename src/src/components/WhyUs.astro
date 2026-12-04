@@ -4,7 +4,7 @@ import '@/styles/line-art.css';
 const reasons = [
   { id: 'fit', title: 'Built around your needs', body: 'We start with the source, help you identify the true needs, then we build the systems to fit it.' },
   { id: 'limits', title: 'No limits on your requests', body: 'No idea is too ambitious for us. The development of AI has given us the ability to truly push the boundaries. Most ideas are now just a few tweaks away from being a practical solution. If you want it, our team will do it.' },
-  { id: 'change', title: 'Changes when you need them', body: 'Because we build it, we can adjust it as your needs change, without waiting on a vendor’s roadmap.' },
+  { id: 'change', title: 'Grows with you', body: 'Your organisation won’t stand still, and neither will your system. Because we build it, we can change it the moment your needs do, without waiting on a vendor’s roadmap. Just ask, and we’ll adapt it.' },
 ];
 ---
 
@@ -30,9 +30,10 @@ const reasons = [
               <circle cx="148" cy="50" r="4" class="hww-dot hww-reach-dot" />
             </>)}
             {r.id === 'change' && (<>
-              <path d="M20 70 L 140 70" class="hww-line" />
-              <path d="M20 70 C 55 70, 60 30, 80 30 C 100 30, 105 70, 140 70" class="hww-accent hww-redraw" />
-              <circle cx="20" cy="70" r="4" class="hww-dot" /><circle cx="140" cy="70" r="4" class="hww-dot" />
+              <path d="M30 90 L130 90" class="hww-line" />
+              <rect x="38" y="66" width="22" height="22" rx="2" class="hww-line hww-fill" />
+              <rect x="69" y="50" width="22" height="38" rx="2" class="hww-line hww-fill hww-grow-in" />
+              <rect x="100" y="28" width="22" height="60" rx="2" class="hww-accent hww-fill hww-grow-in hww-grow-in2" />
             </>)}
           </svg>
           <h3 class="text-lg font-semibold mb-2 text-ink-primary">{r.title}</h3>
