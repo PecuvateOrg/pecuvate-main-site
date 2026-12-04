@@ -7,9 +7,9 @@ import WhyUs from '@/components/WhyUs.astro';
 import Footer from '@/components/Footer.astro';
 
 const proof = [
-  { title: 'Shared inbox turned into a department to-do list', problem: 'Customer emails sat in personal inboxes and waited on one person.', now: 'Every message has an owner, and a customer’s reply reopens the task.' },
-  { title: 'Booking, membership and payments in one platform', problem: 'Sessions, memberships, payments and waivers ran across five separate tools.', now: 'One system handles them all, including refunds and credit.' },
-  { title: 'AI customer support from your own knowledge', problem: 'The same questions took staff time every day.', now: 'Customers get answers from the organisation’s own knowledge, and staff take over when they should.' },
+  { id: 'inbox', title: 'An inbox built around how we work', body: 'We designed our own email interface around how we actually work, keeping Google’s suite of tools as the engine underneath. It opens from our own dashboard, which we also built to suit our needs.' },
+  { id: 'members', title: 'A tailored members booking system', body: 'Built for a social enterprise with complex booking needs: recurring sessions, memberships, households, waivers and credit. Everything runs in one system, from the booking to the check-in at the door.' },
+  { id: 'freelance', title: 'A freelancer onboarding & management system', body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.' },
 ];
 ---
 
@@ -21,17 +21,41 @@ const proof = [
 
     <section class="py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-content mx-auto px-6">
-        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">In use every day</p>
-        <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">Systems running in a live organisation</h2>
-        <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">Each one replaced a way of working that had stopped fitting.</p>
-        <div class="grid gap-6 md:grid-cols-3">
+        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">Still need convincing?</p>
+        <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">See what we’ve built</h2>
+        <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">Each one built to improve or provide a new way of working that had stopped fitting.</p>
+        <div class="grid gap-x-10 gap-y-10 md:gap-y-2 md:grid-cols-3">
           {proof.map((p) => (
-            <div class="flex flex-col p-8 border border-surface-subtle bg-white">
-              <h3 class="text-lg font-semibold text-ink-primary mb-4">{p.title}</h3>
-              <p class="text-xs font-medium uppercase tracking-wider text-ink-muted">Before</p>
-              <p class="text-ink-muted text-sm leading-relaxed mb-4">{p.problem}</p>
-              <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text">Now</p>
-              <p class="text-ink-muted text-sm leading-relaxed">{p.now}</p>
+            <div class="text-center grid gap-2 md:row-span-3 md:grid-rows-subgrid">
+              <svg viewBox="0 0 240 150" class="pr-static w-56 h-auto mx-auto mb-5" aria-hidden="true">
+                {p.id === 'inbox' && (<>
+                  <rect x="40" y="15" width="160" height="120" rx="6" class="hww-line hww-fill" />
+                  {[0, 1, 2].map((k) => (<>
+                    <rect x="55" y={32 + k * 32} width="100" height="20" rx="3" class="hww-line hww-fill pr-in" style={`animation-delay: ${k * 0.5}s`} />
+                    <path d={`M168 ${42 + k * 32} l5 5 l10 -10`} class="hww-accent pr-tick" style={`animation-delay: ${1.6 + k * 0.5}s`} />
+                  </>))}
+                </>)}
+                {p.id === 'members' && (<>
+                  <rect x="70" y="40" width="100" height="70" rx="6" class="hww-accent hww-fill pr-whole" />
+                  <path d="M70 58 H170 M103 58 V110 M137 58 V110 M70 84 H170" class="hww-line pr-whole" />
+                  <rect x="108" y="63" width="24" height="16" rx="2" class="hww-dot pr-whole" />
+                  {[[-60, -25], [55, -30], [-55, 30], [60, 28], [0, -45]].map(([dx, dy], k) => (
+                    <rect x={100 + (k % 3) * 0} y="62" width="40" height="26" rx="3" class="hww-line hww-fill pr-merge" style={`--dx: ${dx}px; --dy: ${dy}px; animation-delay: ${k * 0.08}s`} />
+                  ))}
+                </>)}
+                {p.id === 'freelance' && (<>
+                  <circle cx="28" cy="62" r="9" class="hww-line hww-fill" />
+                  <path d="M14 92 C14 76, 42 76, 42 92" class="hww-line" />
+                  <path d="M52 80 H215" class="hww-line" />
+                  {[90, 145, 200].map((x, k) => (<>
+                    <circle cx={x} cy="80" r="13" class="hww-line hww-fill" />
+                    <path d={`M${x - 6} 80 l4 4 l8 -8`} class="hww-accent pr-step" style={`animation-delay: ${0.9 + k * 0.9}s`} />
+                  </>))}
+                  <circle cx="52" cy="80" r="5" class="hww-dot pr-travel" />
+                </>)}
+              </svg>
+              <h3 class="text-lg font-semibold text-ink-primary self-start">{p.title}</h3>
+              <p class="text-ink-muted text-sm leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>
@@ -42,7 +66,7 @@ const proof = [
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <h2 class="text-3xl font-semibold mb-4 text-ink-primary">Tell us how your work runs today</h2>
         <p class="text-ink-muted leading-relaxed mb-8">We’ll show you what could work better, and what it would take to build.</p>
-        <a href="/contact/" class="inline-flex min-h-[44px] items-center px-6 bg-ink-primary text-white text-sm font-medium hover:bg-black transition-colors duration-200">Contact us</a>
+        <a href="/contact/" class="cta">Get in touch <span class="cta-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>

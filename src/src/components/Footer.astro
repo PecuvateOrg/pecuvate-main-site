@@ -2,7 +2,7 @@
 const year = new Date().getFullYear();
 
 // TODO: Replace with approved values from Production/01-content/footer.md
-import { socialLinks } from '../lib/social';
+import { socialLinks, socialIcons } from '../lib/social';
 import { SITE_URL, blogUrl } from '../lib/blog';
 import { PALS, PALS_LIVE, enginesUrl } from '../lib/pals';
 
@@ -17,15 +17,15 @@ const columns = [
     ],
   },
   {
-    heading: 'Follow',
-    links: socialLinks.map(({ label, href }) => ({ label, href, external: true })),
-  },
-  {
     heading: 'Legal',
     links: [
       { label: 'Privacy', href: `${SITE_URL}/legal/privacy-policy` },
       { label: 'Terms', href: `${SITE_URL}/legal/terms-and-conditions` },
     ],
+  },
+  {
+    heading: 'Follow',
+    links: socialLinks.map(({ label, href }) => ({ label, href, external: true })),
   },
 ];
 ---
@@ -50,15 +50,17 @@ const columns = [
         {columns.map(({ heading, links }) => (
           <nav aria-label={heading}>
             <h2 class="text-xs font-medium uppercase tracking-wider text-ink-primary">{heading}</h2>
-            <ul class="mt-2">
+            <ul class={heading === 'Follow' ? 'mt-2 flex flex-wrap md:flex-nowrap -ml-3' : 'mt-2'}>
               {links.map((link) => (
                 <li>
                   <a
                     href={link.href}
                     {...('external' in link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    class="inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-ink-muted hover:text-ink-primary transition-colors duration-200"
+                    class:list={['inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-ink-muted hover:text-ink-primary transition-colors duration-200', heading === 'Follow' && 'justify-center hover:text-brand-orange-text']}
                   >
-                    {link.label}
+                    {heading === 'Follow' ? (
+                      <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" role="img" aria-label={link.label}><path d={socialIcons[link.label]} /></svg>
+                    ) : link.label}
                   </a>
                 </li>
               ))}

@@ -8,7 +8,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const HIDDEN_TOPICS = ['PALs'];
 const topics = ['A platform or app', 'Automation and AI', 'Operations and finance', 'PALs', 'Partnership', 'Something else'].filter((t) => !HIDDEN_TOPICS.includes(t));
 const email = 'enquiries@pecuvate.com';
-const steps = ['We read your message.', 'We reply by email with how we’d approach it.', 'If it’s a fit, we set up a short call.'];
+const steps = ['We look into the source of your need.', 'We reply by email with how we’d approach it.', 'If it’s a fit, we set up a short call.', 'Once you’re happy, we start building.'];
 const input = 'w-full min-h-[48px] px-4 rounded-xl border border-brand-gray bg-surface text-base text-ink-primary placeholder:text-ink-muted/70 hover:border-ink-muted focus:bg-white focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/20 outline-none transition';
 const label = 'block text-sm font-medium mb-2 text-ink-primary';
 ---
@@ -23,7 +23,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
     <div class="w-full max-w-content mx-auto px-6 grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16 items-start">
 
       <div>
-        <h1 class="text-4xl md:text-5xl font-semibold mb-4 text-ink-primary text-balance">Tell us what you need</h1>
+        <h1 class="sr-only">Contact Pecuvate</h1>
         <p class="text-lg text-ink-muted leading-relaxed">Need something built, a process automated or a PAL connected? Got questions about how we work? Let us know.</p>
 
         <h2 class="mt-10 mb-4 text-sm font-semibold text-ink-primary">What happens next</h2>
@@ -35,6 +35,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
             </li>
           ))}
         </ol>
+        <p class="mt-6 text-ink-muted leading-relaxed">Just have a question? Ask it here and we’ll reply by email.</p>
 
         <p class="mt-10 text-sm text-ink-muted">Prefer email? Write to <a href={`mailto:${email}`} class="inline-flex min-h-[44px] items-center text-brand-orange-text font-medium hover:underline">{email}</a></p>
       </div>

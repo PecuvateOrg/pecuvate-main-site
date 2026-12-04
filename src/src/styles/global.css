@@ -33,3 +33,13 @@
 
 /* Sticky header: jump links land below it, not under it. */
 section[id] { scroll-margin-top: 4.5rem; }
+
+/* Primary call to action: orange button (text-safe orange, 5:1 with white), slightly rounded; on hover it turns dark, the arrow nudges and an orange line draws across. */
+.cta { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.75rem; border-radius: 0.5rem; background: theme('colors.brand.orange-text'); color: #fff; font-size: 0.95rem; font-weight: 500; overflow: hidden; transition: background-color 0.2s; }
+.cta::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: theme('colors.brand.orange'); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.cta-arrow { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.cta:hover { background: theme('colors.ink.primary'); }
+.cta:hover::after, .cta:focus-visible::after { transform: scaleX(1); }
+.cta:hover .cta-arrow, .cta:focus-visible .cta-arrow { transform: translateX(4px); }
+.cta:focus-visible { outline: 3px solid theme('colors.brand.orange'); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cta::after, .cta-arrow { transition: none; } }
