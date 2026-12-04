@@ -2,8 +2,9 @@ import { getCollection } from 'astro:content';
 
 // The blog is served at blog.pecuvate.com (Netlify host rules in netlify.toml map it
 // onto /blog/ in this build). Links on blog pages are absolute so they work on both hosts.
-export const SITE_URL = 'https://www.pecuvate.com';
-export const BLOG_URL = 'https://blog.pecuvate.com';
+// Overridable so ops/lan-preview.sh keeps visitors on the preview instead of the live site.
+export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://www.pecuvate.com';
+export const BLOG_URL = import.meta.env.PUBLIC_BLOG_URL || 'https://blog.pecuvate.com';
 
 export const blogUrl = (path = '') => `${BLOG_URL}/${path}`;
 export const postUrl = (id: string) => blogUrl(`${id}/`);
