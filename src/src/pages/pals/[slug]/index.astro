@@ -11,9 +11,18 @@ export function getStaticPaths() {
 
 const { engine } = Astro.props as { engine: Engine };
 const title = `${engine.name} ${PALS.singular}`;
+// What this PAL is, for search engines and AI answers (ARS U2). No price: none is published.
+const appJsonLd = {
+  '@type': 'SoftwareApplication',
+  name: title,
+  description: engine.summary,
+  applicationCategory: 'BusinessApplication',
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+  publisher: { '@type': 'Organization', name: 'Pecuvate', url: 'https://www.pecuvate.com' },
+};
 ---
 
-<BaseLayout title={`${title} — Pecuvate`} description={engine.summary}>
+<BaseLayout title={`${title} — Pecuvate`} description={engine.summary} extraJsonLd={[appJsonLd]}>
   <SiteHeader />
   <main>
     <section class="py-16 md:py-24 border-b border-surface-subtle">
