@@ -26,7 +26,7 @@ const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
 ---
 
 <section id="hero" class="relative overflow-hidden min-h-[60vh] flex items-center border-b border-surface-subtle">
-  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" class="hww-anim hero-cogs absolute inset-0 w-full h-full" aria-hidden="true">
+  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" class="hww-anim hero-cogs absolute inset-x-0 bottom-0 w-full h-24 md:inset-0 md:h-full" aria-hidden="true">
     {cogs.map((c, i) => (
       <g transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`}>
         <g class="hero-cog-in" style={`animation-delay: ${i * 150}ms`}>
@@ -41,7 +41,7 @@ const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
       </g>
     ))}
   </svg>
-  <div class="relative w-full max-w-content mx-auto px-6 py-16 md:py-24 flex flex-col items-center text-center">
+  <div class="relative w-full max-w-content mx-auto px-6 pt-14 pb-24 md:py-24 flex flex-col items-center text-center">
 
     <h1 class="hero-in text-[2.5rem] md:text-6xl font-semibold leading-tight text-balance max-w-3xl mb-6 text-ink-primary">
       Solutions Built to Endure
@@ -51,10 +51,9 @@ const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
       Let us help you discover, build and apply the right technological solution for your needs.
     </p>
 
-    <div style="animation-delay: 160ms" class="hero-in mt-10 flex flex-wrap justify-center gap-4">
+    <div style="animation-delay: 160ms" class="hero-in mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
       <a href="/contact/" class="cta">Tell us your needs <span class="cta-arrow" aria-hidden="true">→</span></a>
-      {/* Hidden while the homepage is stripped back (owner, 2026-12-02); restore with the Work section. */}
-      {false && <a href="#built" class="btn-outline">See what we’ve built</a>}
+      <a href="#built" class="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-ink-primary underline underline-offset-4 hover:text-brand-orange-text">See what we’ve built</a>
     </div>
 
   </div>

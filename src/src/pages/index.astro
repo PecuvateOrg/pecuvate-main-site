@@ -1,5 +1,5 @@
 ---
-// Homepage: hero, why Pecuvate, live systems, contact (owner approved the draft 2026-12-03).
+// Homepage: hero, live systems, why Pecuvate, contact.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Hero from '@/components/Hero.astro';
@@ -8,7 +8,6 @@ import Footer from '@/components/Footer.astro';
 
 const proof = [
   { id: 'inbox', title: 'An inbox built around how we work', body: 'We designed our own email interface around how we actually work, keeping Google’s suite of tools as the engine underneath. It opens from our own dashboard, which we also built to suit our needs.' },
-  { id: 'members', title: 'A tailored members booking system', body: 'Built for a social enterprise with complex booking needs: recurring sessions, memberships, households, waivers and credit. Everything runs in one system, from the booking to the check-in at the door.' },
   { id: 'freelance', title: 'A freelancer onboarding & management system', body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.' },
 ];
 ---
@@ -17,31 +16,30 @@ const proof = [
   <SiteHeader />
   <main>
     <Hero />
-    <WhyUs />
-
-    <section class="py-16 md:py-24 border-b border-surface-subtle">
+    <section id="built" aria-labelledby="built-title" class="scroll-mt-24 py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-content mx-auto px-6">
-        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">Still need convincing?</p>
-        <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">See what we’ve built</h2>
-        <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">With each one, we ask the same questions: how is it currently done, why is it done this way, and how can it be improved or done differently?</p>
-        <div class="grid gap-x-6 lg:gap-x-10 gap-y-10 md:gap-y-2 md:grid-cols-3">
+        <h2 id="built-title" class="text-3xl font-semibold mb-8 md:mb-12 text-ink-primary">See what we’ve built</h2>
+        <article class="grid items-center gap-6 md:grid-cols-[2fr_3fr] lg:gap-12">
+          <div class="max-w-prose">
+            <h3 class="text-2xl md:text-3xl font-semibold text-ink-primary text-balance">A tailored members booking system</h3>
+            <p class="mt-4 text-ink-muted leading-relaxed">A social enterprise needed to manage recurring sessions, memberships, household bookings, waivers and credit together.</p>
+            <p class="mt-3 text-ink-muted leading-relaxed">Members can now book for their household, and the team can manage everything in one place, from booking to check-in at the door.</p>
+          </div>
+          <figure>
+            <img src="/members-booking-demo.webp" alt="The booking system’s session catalogue showing sample events, courses and drop-ins" width="1890" height="1306" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-surface-subtle" />
+            <figcaption class="mt-2 text-xs text-ink-muted">Booking system shown with demo data</figcaption>
+          </figure>
+        </article>
+        <div class="mt-10 pt-8 border-t border-surface-subtle grid gap-8 md:grid-cols-2 lg:gap-12">
           {proof.map((p) => (
-            <div class="text-center grid gap-2 md:row-span-3 md:grid-rows-subgrid">
-              <svg viewBox="0 0 240 150" class="pr-static w-56 h-auto mx-auto mb-5" aria-hidden="true">
+            <div class="grid gap-2 content-start">
+              <svg viewBox="0 0 240 150" class="pr-static w-36 h-auto mb-2" aria-hidden="true">
                 {p.id === 'inbox' && (<>
                   <rect x="40" y="15" width="160" height="120" rx="6" class="hww-line hww-fill" />
                   {[0, 1, 2].map((k) => (<>
                     <rect x="55" y={32 + k * 32} width="100" height="20" rx="3" class="hww-line hww-fill pr-in" style={`animation-delay: ${k * 0.5}s`} />
                     <path d={`M168 ${42 + k * 32} l5 5 l10 -10`} class="hww-accent pr-tick" style={`animation-delay: ${1.6 + k * 0.5}s`} />
                   </>))}
-                </>)}
-                {p.id === 'members' && (<>
-                  <rect x="70" y="40" width="100" height="70" rx="6" class="hww-accent hww-fill pr-whole" />
-                  <path d="M70 58 H170 M103 58 V110 M137 58 V110 M70 84 H170" class="hww-line pr-whole" />
-                  <rect x="108" y="63" width="24" height="16" rx="2" class="hww-dot pr-whole" />
-                  {[[-60, -25], [55, -30], [-55, 30], [60, 28], [0, -45]].map(([dx, dy], k) => (
-                    <rect x={100 + (k % 3) * 0} y="62" width="40" height="26" rx="3" class="hww-line hww-fill pr-merge" style={`--dx: ${dx}px; --dy: ${dy}px; animation-delay: ${k * 0.08}s`} />
-                  ))}
                 </>)}
                 {p.id === 'freelance' && (<>
                   <circle cx="28" cy="62" r="9" class="hww-line hww-fill" />
@@ -61,6 +59,8 @@ const proof = [
         </div>
       </div>
     </section>
+
+    <WhyUs />
 
     <section class="py-16 md:py-24 border-b border-surface-subtle bg-white">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
