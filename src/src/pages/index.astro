@@ -65,13 +65,12 @@ const examples = [
           ))}
         </div>
         <div id="project-controls" hidden>
-          <div class="mt-4 flex items-center justify-center gap-3 sm:gap-5">
-            <button type="button" data-direction="-1" aria-controls="project-slides" aria-disabled="true" class="project-control">
-              <span aria-hidden="true">←</span> Previous
+          <div class="mt-4 flex items-center justify-center gap-4">
+            <button type="button" data-direction="-1" aria-controls="project-slides" aria-label="Previous example" class="project-control">
+              <span aria-hidden="true">←</span>
             </button>
-            <p id="project-count" class="min-w-12 text-center text-sm text-ink-muted tabular-nums" role="status">1 of {examples.length}</p>
-            <button type="button" data-direction="1" aria-controls="project-slides" aria-disabled="false" class="project-control">
-              Next <span aria-hidden="true">→</span>
+            <button type="button" data-direction="1" aria-controls="project-slides" aria-label="Next example" class="project-control">
+              <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
@@ -97,53 +96,65 @@ const examples = [
 <style>
   .project-slides[data-enhanced] { scrollbar-width: none; }
   .project-control {
-    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl border border-ink-muted px-3 text-sm font-medium text-ink-primary;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-muted text-lg text-ink-primary hover:bg-surface-subtle;
   }
-  .project-control[aria-disabled="false"]:hover { @apply bg-surface-subtle; }
-  .project-control[aria-disabled="true"] { @apply border-surface-subtle text-ink-muted; }
 </style>
 
 <script>
+  // Slides advance on their own every 6s and wrap round. They pause while the
+  // pointer or focus is on them, stop for good once someone uses the arrows or
+  // swipes, and never move under prefers-reduced-motion.
+  const AUTO_MS = 6000;
+
   function setupProjectCarousel() {
+    const section = document.querySelector<HTMLElement>('#built');
     const track = document.querySelector<HTMLElement>('#project-slides');
     const controls = document.querySelector<HTMLElement>('#project-controls');
-    const count = document.querySelector('#project-count');
-    const previous = controls?.querySelector<HTMLButtonElement>('[data-direction="-1"]');
-    const next = controls?.querySelector<HTMLButtonElement>('[data-direction="1"]');
-    if (!track || !controls || !count || !previous || !next || track.hasAttribute('data-enhanced')) return;
+    if (!section || !track || !controls || track.hasAttribute('data-enhanced')) return;
 
     const slides = Array.from(track.querySelectorAll<HTMLElement>('article'));
-    const lastIndex = slides.length - 1;
     let active = 0;
+    let paused = false;
+    let stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let autoMoving = false;
     let settleTimer: number | undefined;
 
-    function showPosition(index: number) {
-      active = index;
-      count!.textContent = `${index + 1} of ${slides.length}`;
-      previous!.setAttribute('aria-disabled', String(index === 0));
-      next!.setAttribute('aria-disabled', String(index === lastIndex));
+    function go(index: number) {
+      active = (index + slides.length) % slides.length;
+      track!.scrollTo({ left: slides[active].offsetLeft - slides[0].offsetLeft });
     }
 
-    function syncPosition() {
-      const step = slides[1].offsetLeft - slides[0].offsetLeft;
-      const index = Math.max(0, Math.min(lastIndex, Math.round(track!.scrollLeft / step)));
-      if (index !== active) showPosition(index);
-    }
+    function stop() { stopped = true; }
 
-    function move(direction: number) {
-      const index = active + direction;
-      if (index < 0 || index > lastIndex) return;
-      track!.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft });
-      showPosition(index);
-    }
-
-    previous.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
+    controls.querySelectorAll<HTMLButtonElement>('[data-direction]').forEach((button) => {
+      button.addEventListener('click', () => { stop(); go(active + Number(button.dataset.direction)); });
+    });
     track.addEventListener('scroll', () => {
       window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(syncPosition, 150);
+      settleTimer = window.setTimeout(() => {
+        const step = slides[1].offsetLeft - slides[0].offsetLeft;
+        active = Math.max(0, Math.min(slides.length - 1, Math.round(track!.scrollLeft / step)));
+        autoMoving = false;
+      }, 150);
     }, { passive: true });
-    syncPosition();
+    track.addEventListener('pointerdown', stop);
+    track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+    for (const el of [track, controls]) {
+      el.addEventListener('mouseenter', () => { paused = true; });
+      el.addEventListener('mouseleave', () => { paused = false; });
+      el.addEventListener('focusin', () => { paused = true; });
+      el.addEventListener('focusout', () => { paused = false; });
+    }
+
+    const timer = window.setInterval(() => {
+      if (!document.body.contains(track)) { window.clearInterval(timer); return; }
+      if (stopped || paused || autoMoving || document.hidden) return;
+      const box = section.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      autoMoving = true;
+      go(active + 1);
+    }, AUTO_MS);
+
     track.setAttribute('data-enhanced', '');
     controls.hidden = false;
   }
