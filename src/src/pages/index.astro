@@ -42,11 +42,17 @@ const examples = [
   <main>
     <Hero />
     <section id="built" aria-labelledby="built-title" class="scroll-mt-24 py-16 md:py-24 border-b border-surface-subtle">
-      <div class="w-full max-w-content mx-auto px-6">
+      <div class="w-full max-w-screen-xl mx-auto px-4 sm:px-6">
         <h2 id="built-title" class="mb-6 md:mb-8 text-sm font-semibold text-brand-orange-text">A few examples of what we’ve built</h2>
-        <div class="grid gap-10 md:gap-14">
+        <div
+          id="project-slides"
+          tabindex="0"
+          role="group"
+          aria-label="Project examples"
+          class="project-slides relative grid auto-cols-[100%] grid-flow-col snap-x snap-mandatory gap-4 overflow-x-auto rounded-2xl"
+        >
           {examples.map(({ title, body, image, alt, width, height, caption }) => (
-            <article class="grid items-center gap-6 border-b border-surface-subtle pb-10 last:border-0 last:pb-0 md:grid-cols-[2fr_3fr] md:pb-14 lg:gap-12">
+            <article class="grid content-start snap-start gap-5 rounded-2xl border border-surface-subtle bg-white p-4 sm:p-6 md:grid-cols-[1fr_2fr] md:items-center md:content-center lg:gap-10 lg:p-8">
               <div class="max-w-prose">
                 <h3 class="text-2xl md:text-3xl font-semibold text-ink-primary text-balance">{title}</h3>
                 <p class="mt-4 text-ink-muted leading-relaxed">{body}</p>
@@ -57,6 +63,17 @@ const examples = [
               </figure>
             </article>
           ))}
+        </div>
+        <div id="project-controls" hidden>
+          <div class="mt-4 flex items-center justify-center gap-3 sm:gap-5">
+            <button type="button" data-direction="-1" aria-controls="project-slides" aria-disabled="true" class="project-control">
+              <span aria-hidden="true">←</span> Previous
+            </button>
+            <p id="project-count" class="min-w-12 text-center text-sm text-ink-muted tabular-nums" role="status">1 of {examples.length}</p>
+            <button type="button" data-direction="1" aria-controls="project-slides" aria-disabled="false" class="project-control">
+              Next <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
         <p class="mx-auto mt-10 max-w-3xl border-t border-surface-subtle pt-8 text-center text-ink-muted leading-relaxed md:mt-14 md:pt-10">
           AI has given more people the chance to become developers and build things the way they want them to work. We are truly living in a time where the only limit is indeed our own imagination.
@@ -76,3 +93,57 @@ const examples = [
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .project-slides[data-enhanced] { scrollbar-width: none; }
+  .project-control {
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl border border-ink-muted px-3 text-sm font-medium text-ink-primary;
+  }
+  .project-control[aria-disabled="false"]:hover { @apply bg-surface-subtle; }
+  .project-control[aria-disabled="true"] { @apply border-surface-subtle text-ink-muted; }
+</style>
+
+<script>
+  function setupProjectCarousel() {
+    const track = document.querySelector<HTMLElement>('#project-slides');
+    const controls = document.querySelector<HTMLElement>('#project-controls');
+    const count = document.querySelector('#project-count');
+    const previous = controls?.querySelector<HTMLButtonElement>('[data-direction="-1"]');
+    const next = controls?.querySelector<HTMLButtonElement>('[data-direction="1"]');
+    if (!track || !controls || !count || !previous || !next || track.hasAttribute('data-enhanced')) return;
+
+    const slides = Array.from(track.querySelectorAll<HTMLElement>('article'));
+    const lastIndex = slides.length - 1;
+    let active = 0;
+
+    function showPosition(index: number) {
+      active = index;
+      count!.textContent = `${index + 1} of ${slides.length}`;
+      previous!.setAttribute('aria-disabled', String(index === 0));
+      next!.setAttribute('aria-disabled', String(index === lastIndex));
+    }
+
+    function syncPosition() {
+      const step = slides[1].offsetLeft - slides[0].offsetLeft;
+      const index = Math.max(0, Math.min(lastIndex, Math.round(track!.scrollLeft / step)));
+      if (index !== active) showPosition(index);
+    }
+
+    function move(direction: number) {
+      const index = active + direction;
+      if (index < 0 || index > lastIndex) return;
+      track!.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft });
+      showPosition(index);
+    }
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', syncPosition, { passive: true });
+    syncPosition();
+    track.setAttribute('data-enhanced', '');
+    controls.hidden = false;
+  }
+
+  setupProjectCarousel();
+  document.addEventListener('astro:page-load', setupProjectCarousel);
+</script>
