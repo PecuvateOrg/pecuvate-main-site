@@ -31,6 +31,10 @@
 .hero-in { animation: pvFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }
 
+/* The first screen includes the sticky header and homepage hero. */
+:root { --site-header-height: 3.5625rem; }
+@media (min-width: 640px) { :root { --site-header-height: 4.8125rem; } }
+
 /* Sticky header: jump links land below it, not under it. */
 section[id] { scroll-margin-top: 4.5rem; }
 
