@@ -26,7 +26,7 @@ const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
 ---
 
 <section id="hero" class="relative overflow-hidden min-h-[60vh] flex items-center border-b border-surface-subtle">
-  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" class="hww-anim hero-cogs absolute inset-x-0 bottom-0 w-full h-24 md:inset-0 md:h-full" aria-hidden="true">
+  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" class="hww-anim hero-cogs absolute inset-0 w-full h-full" aria-hidden="true">
     {cogs.map((c, i) => (
       <g transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`}>
         <g class="hero-cog-in" style={`animation-delay: ${i * 150}ms`}>
@@ -41,7 +41,7 @@ const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
       </g>
     ))}
   </svg>
-  <div class="relative w-full max-w-content mx-auto px-6 pt-14 pb-24 md:py-24 flex flex-col items-center text-center">
+  <div class="relative w-full max-w-content mx-auto px-6 py-16 md:py-24 flex flex-col items-center text-center">
 
     <h1 class="hero-in text-[2.5rem] md:text-6xl font-semibold leading-tight text-balance max-w-3xl mb-6 text-ink-primary">
       Solutions Built to Endure
@@ -61,6 +61,12 @@ const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
 
 <style>
   .hero-cogs { opacity: 0.35; }
+  @media (max-width: 767px) {
+    .hero-cogs {
+      opacity: 0.32;
+      mask-image: radial-gradient(ellipse 60% 48% at 50% 50%, transparent 10%, black 100%);
+    }
+  }
   .hero-cog { transform-origin: 0 0; animation: hero-spin linear infinite; }
   .hero-cog-rev { animation-direction: reverse; }
   .hero-cog-in { animation: hero-fit 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }

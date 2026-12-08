@@ -18,9 +18,9 @@ const proof = [
     <Hero />
     <section id="built" aria-labelledby="built-title" class="scroll-mt-24 py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="built-title" class="text-3xl font-semibold mb-8 md:mb-12 text-ink-primary">See what we’ve built</h2>
         <article class="grid items-center gap-6 md:grid-cols-[2fr_3fr] lg:gap-12">
           <div class="max-w-prose">
+            <h2 id="built-title" class="mb-3 text-sm font-semibold text-brand-orange-text">See what we’ve built</h2>
             <h3 class="text-2xl md:text-3xl font-semibold text-ink-primary text-balance">A tailored members booking system</h3>
             <p class="mt-4 text-ink-muted leading-relaxed">A social enterprise needed to manage recurring sessions, memberships, household bookings, waivers and credit together.</p>
             <p class="mt-3 text-ink-muted leading-relaxed">Members can now book for their household, and the team can manage everything in one place, from booking to check-in at the door.</p>
@@ -32,7 +32,7 @@ const proof = [
         </article>
         <div class="mt-10 pt-8 border-t border-surface-subtle grid gap-8 md:grid-cols-2 lg:gap-12">
           {proof.map((p) => (
-            <div class="grid gap-2 content-start">
+            <div class="grid gap-2 content-start justify-items-center text-center md:justify-items-start md:text-left">
               <svg viewBox="0 0 240 150" class="pr-static w-36 h-auto mb-2" aria-hidden="true">
                 {p.id === 'inbox' && (<>
                   <rect x="40" y="15" width="160" height="120" rx="6" class="hww-line hww-fill" />
