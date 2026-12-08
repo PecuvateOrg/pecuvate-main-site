@@ -8,16 +8,31 @@ import Footer from '@/components/Footer.astro';
 
 const examples = [
   {
+    title: 'A tailored members booking system',
+    body: 'Built for a social enterprise with complex booking needs: recurring sessions, memberships, households, waivers and credit. Everything runs in one system, from the booking to the check-in at the door.',
+    image: '/members-booking-demo.webp',
+    alt: 'The booking system’s session catalogue showing sample events, courses and drop-ins',
+    width: 1890,
+    height: 1306,
+    caption: 'Booking system shown with demo data',
+  },
+  {
     title: 'An inbox built around how we work',
     body: 'We designed our own email interface around how we actually work, keeping Google’s suite of tools as the engine underneath. It opens from our own dashboard, which we also built to suit our needs.',
     image: '/inbox-demo.webp',
     alt: 'Dashboard inbox demo with department tabs, a message queue and a reading pane',
+    width: 1600,
+    height: 900,
+    caption: 'Illustrative view with demo data',
   },
   {
     title: 'A freelancer onboarding & management system',
     body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.',
     image: '/freelancer-payment-demo.webp',
     alt: 'Payment run demo showing a draft invoice built from approved hours, ready for review',
+    width: 1600,
+    height: 900,
+    caption: 'Illustrative view with demo data',
   },
 ];
 ---
@@ -28,26 +43,18 @@ const examples = [
     <Hero />
     <section id="built" aria-labelledby="built-title" class="scroll-mt-24 py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-content mx-auto px-6">
-        <article class="grid items-center gap-6 md:grid-cols-[2fr_3fr] lg:gap-12">
-          <div class="max-w-prose">
-            <h2 id="built-title" class="mb-3 text-sm font-semibold text-brand-orange-text">See what we’ve built</h2>
-            <h3 class="text-2xl md:text-3xl font-semibold text-ink-primary text-balance">A tailored members booking system</h3>
-            <p class="mt-4 text-ink-muted leading-relaxed">Built for a social enterprise with complex booking needs: recurring sessions, memberships, households, waivers and credit. Everything runs in one system, from the booking to the check-in at the door.</p>
-          </div>
-          <figure>
-            <img src="/members-booking-demo.webp" alt="The booking system’s session catalogue showing sample events, courses and drop-ins" width="1890" height="1306" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-surface-subtle" />
-            <figcaption class="mt-2 text-xs text-ink-muted">Booking system shown with demo data</figcaption>
-          </figure>
-        </article>
-        <div class="mt-10 pt-8 border-t border-surface-subtle grid gap-8 md:grid-cols-2 lg:gap-12">
-          {examples.map(({ title, body, image, alt }) => (
-            <article class="grid gap-3 content-start text-center">
+        <h2 id="built-title" class="mb-8 md:mb-12 text-3xl font-semibold text-ink-primary">See what we’ve built</h2>
+        <div class="grid gap-10 md:gap-14">
+          {examples.map(({ title, body, image, alt, width, height, caption }) => (
+            <article class="grid items-center gap-6 border-b border-surface-subtle pb-10 last:border-0 last:pb-0 md:grid-cols-[2fr_3fr] md:pb-14 lg:gap-12">
+              <div class="max-w-prose">
+                <h3 class="text-2xl md:text-3xl font-semibold text-ink-primary text-balance">{title}</h3>
+                <p class="mt-4 text-ink-muted leading-relaxed">{body}</p>
+              </div>
               <figure>
-                <img src={image} alt={alt} width="1600" height="900" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-surface-subtle" />
-                <figcaption class="mt-2 text-xs text-ink-muted">Illustrative view with demo data</figcaption>
+                <img src={image} alt={alt} width={width} height={height} loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-surface-subtle" />
+                <figcaption class="mt-2 text-xs text-ink-muted">{caption}</figcaption>
               </figure>
-              <h3 class="mt-2 text-lg font-semibold text-ink-primary text-balance">{title}</h3>
-              <p class="mx-auto max-w-prose text-ink-muted text-sm leading-relaxed">{body}</p>
             </article>
           ))}
         </div>
