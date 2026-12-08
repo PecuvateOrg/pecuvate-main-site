@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { blogUrl } from '../lib/blog';
+import { DESCRIPTION, SAME_AS } from '../lib/identity';
 interface Props {
   title?: string;
   description?: string;
@@ -14,10 +15,15 @@ interface Props {
 const {
   title = 'Pecuvate — Solutions Built to Endure',
   ogType = 'website',
-  description = 'Pecuvate invents solutions tailored to your needs: we help you discover, build and apply the right technological solution.',
+  description = DESCRIPTION,
   noindex = false,
   canonical = new URL(Astro.url.pathname, Astro.site).toString(),
 } = Astro.props;
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Pecuvate', legalName: 'Pecuvate Limited', url: 'https://www.pecuvate.com', logo: 'https://www.pecuvate.com/logo.png', description: DESCRIPTION, sameAs: SAME_AS },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pecuvate', url: 'https://www.pecuvate.com' },
+];
 ---
 
 <!doctype html>
@@ -42,6 +48,7 @@ const {
     <link rel="alternate" type="application/rss+xml" title="Pecuvate — Thinking" href={blogUrl('rss.xml')} />
 
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
