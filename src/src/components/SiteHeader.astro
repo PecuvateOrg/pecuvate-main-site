@@ -1,11 +1,15 @@
 ---
 import { SITE_URL } from '@/lib/blog';
 import { PALS, PALS_LIVE, enginesUrl } from '@/lib/pals';
+const centreLogo = Astro.url.pathname === '/' && !PALS_LIVE;
 const onEngines = Astro.url.pathname.startsWith(enginesUrl());
 ---
 
 <header class="sticky top-0 z-40 border-b border-surface-subtle bg-surface/95 backdrop-blur">
-  <div class="w-full max-w-content mx-auto px-4 sm:px-6 min-h-[calc(var(--site-header-height)-1px)] flex items-center justify-between gap-2">
+  <div class:list={[
+    'w-full max-w-content mx-auto px-4 sm:px-6 min-h-[calc(var(--site-header-height)-1px)] flex items-center gap-2',
+    centreLogo ? 'justify-center md:justify-between' : 'justify-between',
+  ]}>
     <a href={SITE_URL} class="flex shrink-0 min-h-[44px] items-center gap-2 sm:gap-3 text-ink-primary">
       <img src="/logo.png" alt="" width="32" height="32" decoding="async" />
       <span class="font-semibold">Pecuvate</span>

@@ -64,8 +64,13 @@ const SECONDS_PER_TOOTH = 1.6; // equal tooth speed: bigger cogs turn slower
   .hero-cogs { opacity: 0.35; }
   @media (max-width: 767px) {
     .hero-cogs {
+      inset: 55% auto auto 50%;
+      width: 115%;
+      height: auto;
+      aspect-ratio: 1200 / 520;
+      transform: translate(-50%, -50%);
       opacity: 0.32;
-      mask-image: radial-gradient(ellipse 60% 48% at 50% 50%, transparent 10%, black 100%);
+      mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgb(0 0 0 / 30%) 10%, black 100%);
     }
   }
   .hero-cog { transform-origin: 0 0; animation: hero-spin linear infinite; }

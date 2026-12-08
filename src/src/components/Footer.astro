@@ -1,5 +1,6 @@
 ---
 const year = new Date().getFullYear();
+const onHome = Astro.url.pathname === '/';
 
 // TODO: Replace with approved values from Production/01-content/footer.md
 import { socialLinks, socialIcons } from '../lib/social';
@@ -30,7 +31,7 @@ const columns = [
 ];
 ---
 
-<footer class="border-t border-surface-subtle">
+<footer class:list={['border-t border-surface-subtle', onHome && 'text-center md:text-left']}>
   <div class="w-full max-w-content mx-auto px-6 pt-16 pb-8">
 
     <div class="grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
@@ -40,7 +41,7 @@ const columns = [
           <img src="/logo.png" alt="" width="32" height="32" loading="lazy" decoding="async" />
           <span class="font-semibold">Pecuvate</span>
         </a>
-        <p class="mt-4 max-w-xs text-sm text-ink-muted leading-relaxed">
+        <p class:list={['mt-4 max-w-xs text-sm text-ink-muted leading-relaxed', onHome && 'mx-auto md:mx-0']}>
           Solutions built to endure.
         </p>
       </div>
@@ -50,7 +51,7 @@ const columns = [
         {columns.map(({ heading, links }) => (
           <nav aria-label={heading} class={heading === 'Follow' ? 'col-span-2 md:col-span-1' : undefined}>
             <h2 class="text-xs font-medium uppercase tracking-wider text-ink-primary">{heading}</h2>
-            <ul class={heading === 'Follow' ? 'mt-2 flex -ml-3' : 'mt-2'}>
+            <ul class:list={['mt-2', heading === 'Follow' && (onHome ? 'flex justify-center md:-ml-3 md:justify-start' : 'flex -ml-3')]}>
               {links.map((link) => (
                 <li>
                   <a
