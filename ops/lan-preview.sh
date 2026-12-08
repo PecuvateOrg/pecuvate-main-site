@@ -20,6 +20,24 @@ LAN_IP="$(hostname -I | awk '{print $1}')"
 NODE_MAJOR="$(sed -n 's/^ *NODE_VERSION *= *"\([0-9]*\).*/\1/p' "$REPO/netlify.toml")"
 : "${NODE_MAJOR:?lan-preview: no NODE_VERSION in netlify.toml}"
 
+# The build bakes PORT into every link, so the server must get exactly this
+# port. If it is busy astro moves to the next free one (seen on 3105) and the
+# links break: stop an old preview of this site, refuse anything else.
+port_pid() { ss -ltnpH "sport = :$PORT" 2>/dev/null | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -1; }
+PID="$(port_pid)"
+if [ -n "$PID" ]; then
+  if tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null | grep -q astro \
+     && [ "$(readlink "/proc/$PID/cwd" 2>/dev/null)" = "$REPO/src" ]; then
+    echo "lan-preview: stopping the old preview on port ${PORT} (pid ${PID})"
+    kill "$PID"
+    for _ in $(seq 1 20); do [ -z "$(port_pid)" ] && break; sleep 0.25; done
+  fi
+  if [ -n "$(port_pid)" ]; then
+    echo "lan-preview: port ${PORT} is in use by another program (pid $(port_pid)). Pick another: PORT=3105 bash ops/lan-preview.sh" >&2
+    exit 1
+  fi
+fi
+
 cd "$REPO/src"
 echo "lan-preview: installing (frozen lockfile, as Netlify does)..."
 pnpm install --frozen-lockfile
