@@ -10,6 +10,8 @@ interface Props {
   canonical?: string;
   // Drafts: keep out of search engines.
   noindex?: boolean;
+  // Extra schema.org nodes for this page, e.g. a PAL's SoftwareApplication (ARS U2).
+  extraJsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -18,11 +20,13 @@ const {
   description = DESCRIPTION,
   noindex = false,
   canonical = new URL(Astro.url.pathname, Astro.site).toString(),
+  extraJsonLd = [],
 } = Astro.props;
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Pecuvate', legalName: 'Pecuvate Limited', url: 'https://www.pecuvate.com', logo: 'https://www.pecuvate.com/logo.png', description: DESCRIPTION, sameAs: SAME_AS },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pecuvate', url: 'https://www.pecuvate.com' },
+  ...extraJsonLd.map((node) => ({ '@context': 'https://schema.org', ...node })),
 ];
 ---
 
