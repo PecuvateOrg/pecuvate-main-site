@@ -43,13 +43,13 @@ const examples = [
     <Hero />
     <section id="built" aria-labelledby="built-title" class="scroll-mt-24 py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-screen-xl mx-auto px-4 sm:px-6">
-        <h2 id="built-title" class="mb-6 md:mb-8 text-sm font-semibold text-brand-orange-text">A few examples of what we’ve built</h2>
+        <h2 id="built-title" class="mb-6 text-center text-3xl font-semibold text-ink-primary text-balance md:mb-8 md:text-4xl">A few examples of what we’ve built</h2>
         <div
           id="project-slides"
           tabindex="0"
           role="group"
           aria-label="Project examples"
-          class="project-slides relative grid auto-cols-[100%] grid-flow-col snap-x snap-mandatory gap-4 overflow-x-auto rounded-2xl"
+          class="project-slides relative grid auto-cols-[100%] grid-flow-col snap-x snap-mandatory gap-4 overflow-x-auto rounded-2xl motion-safe:scroll-smooth"
         >
           {examples.map(({ title, body, image, alt, width, height, caption }) => (
             <article class="grid content-start snap-start gap-5 rounded-2xl border border-surface-subtle bg-white p-4 sm:p-6 md:grid-cols-[1fr_2fr] md:items-center md:content-center lg:gap-10 lg:p-8">
@@ -115,6 +115,7 @@ const examples = [
     const slides = Array.from(track.querySelectorAll<HTMLElement>('article'));
     const lastIndex = slides.length - 1;
     let active = 0;
+    let settleTimer: number | undefined;
 
     function showPosition(index: number) {
       active = index;
@@ -138,7 +139,10 @@ const examples = [
 
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
-    track.addEventListener('scroll', syncPosition, { passive: true });
+    track.addEventListener('scroll', () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(syncPosition, 150);
+    }, { passive: true });
     syncPosition();
     track.setAttribute('data-enhanced', '');
     controls.hidden = false;
