@@ -43,7 +43,7 @@ const examples = [
     <Hero />
     <section id="built" aria-labelledby="built-title" class="scroll-mt-24 py-16 md:py-24 border-b border-surface-subtle">
       <div class="w-full max-w-content mx-auto px-6">
-        <h2 id="built-title" class="mb-8 md:mb-12 text-3xl font-semibold text-ink-primary">See what we’ve built</h2>
+        <h2 id="built-title" class="mb-6 md:mb-8 text-sm font-semibold text-brand-orange-text">A few examples of what we’ve built</h2>
         <div class="grid gap-10 md:gap-14">
           {examples.map(({ title, body, image, alt, width, height, caption }) => (
             <article class="grid items-center gap-6 border-b border-surface-subtle pb-10 last:border-0 last:pb-0 md:grid-cols-[2fr_3fr] md:pb-14 lg:gap-12">
@@ -58,6 +58,9 @@ const examples = [
             </article>
           ))}
         </div>
+        <p class="mx-auto mt-10 max-w-3xl border-t border-surface-subtle pt-8 text-center text-ink-muted leading-relaxed md:mt-14 md:pt-10">
+          AI has given more people the chance to become developers and build things the way they want them to work. We are truly living in a time where the only limit is indeed our own imagination.
+        </p>
       </div>
     </section>
 
