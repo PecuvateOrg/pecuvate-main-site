@@ -56,7 +56,7 @@ Live at `pecuvate.com` (confirmed 2026-06-23). Phase 1 complete.
 ## Cross-Workspace Flows
 
 - **Blog** — posts are Markdown in `src/src/content/blog/`, scoped to the Pecuvate Mission (see the KB's `operations/public-positioning.md`); drafts are managed in the Notion Content Library and land here when published. Medium is syndication only, with canonical links pointing back here
-- **Preview** — review locally with `bash ops/lan-preview.sh` (port 3102); Netlify never builds previews (`ops/netlify-ignore.sh`)
+- **Preview** — review locally with `bash ops/lan-preview.sh` (port 3106); Netlify never builds previews (`ops/netlify-ignore.sh`)
 - **Ecosystem links** — outbound links to Zenium Studios and Resorz project sites; keep URLs in a constants file, never hardcode inline
 
 ## File Placement Rules
