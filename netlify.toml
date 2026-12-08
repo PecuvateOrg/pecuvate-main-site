@@ -58,6 +58,20 @@
   status = 301
   force  = true
 
+# Crawlers and GEO checks ask for /sitemap.xml; @astrojs/sitemap writes sitemap-index.xml.
+# Main-site hosts only: the blog host's /sitemap.xml is its own (pages/blog/sitemap.xml.ts).
+[[redirects]]
+  from   = "https://www.pecuvate.com/sitemap.xml"
+  to     = "https://www.pecuvate.com/sitemap-index.xml"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "https://pecuvate.com/sitemap.xml"
+  to     = "https://www.pecuvate.com/sitemap-index.xml"
+  status = 301
+  force  = true
+
 # Policies live in LegalHub (Sanity); served here in place, same as empowrcic.org/legal/:slug
 [[redirects]]
   from   = "/legal/:slug"
