@@ -1,15 +1,39 @@
 ---
-// Homepage: hero, why Pecuvate, live systems, contact (owner approved the draft 2026-12-03).
+// Homepage: hero, live systems, why Pecuvate, contact.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import Hero from '@/components/Hero.astro';
 import WhyUs from '@/components/WhyUs.astro';
 import Footer from '@/components/Footer.astro';
 
-const proof = [
-  { id: 'inbox', title: 'An inbox built around how we work', body: 'We designed our own email interface around how we actually work, keeping Google’s suite of tools as the engine underneath. It opens from our own dashboard, which we also built to suit our needs.' },
-  { id: 'members', title: 'A tailored members booking system', body: 'Built for a social enterprise with complex booking needs: recurring sessions, memberships, households, waivers and credit. Everything runs in one system, from the booking to the check-in at the door.' },
-  { id: 'freelance', title: 'A freelancer onboarding & management system', body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.' },
+const examples = [
+  {
+    title: 'A tailored members booking system',
+    body: 'Built for a social enterprise with complex booking needs: recurring sessions, memberships, households, waivers and credit. Everything runs in one system, from the booking to the check-in at the door.',
+    image: '/members-booking-demo.webp',
+    alt: 'The booking system’s session catalogue showing sample events, courses and drop-ins',
+    width: 1890,
+    height: 1306,
+    caption: 'Booking system shown with demo data',
+  },
+  {
+    title: 'An inbox built around how we work',
+    body: 'We designed our own email interface around how we actually work, keeping Google’s suite of tools as the engine underneath. It opens from our own dashboard, which we also built to suit our needs.',
+    image: '/inbox-demo.webp',
+    alt: 'Dashboard inbox demo with department tabs, a message queue and a reading pane',
+    width: 1600,
+    height: 900,
+    caption: 'Illustrative view with demo data',
+  },
+  {
+    title: 'A freelancer onboarding & management system',
+    body: 'Built to bring invoicing in-house, so mistakes and late submissions stopped delaying payroll. It grew into a full onboarding process, from someone’s first interest in working with us to joining our freelancer network.',
+    image: '/freelancer-payment-demo.webp',
+    alt: 'Payment run demo showing a draft invoice built from approved hours, ready for review',
+    width: 1600,
+    height: 900,
+    caption: 'Illustrative view with demo data',
+  },
 ];
 ---
 
@@ -17,50 +41,47 @@ const proof = [
   <SiteHeader />
   <main>
     <Hero />
-    <WhyUs />
-
-    <section class="py-16 md:py-24 border-b border-surface-subtle">
-      <div class="w-full max-w-content mx-auto px-6">
-        <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3 text-center">Still need convincing?</p>
-        <h2 class="text-3xl font-semibold mb-4 text-ink-primary text-center">See what we’ve built</h2>
-        <p class="text-ink-muted max-w-2xl mx-auto text-center mb-12 leading-relaxed">With each one, we ask the same questions: how is it currently done, why is it done this way, and how can it be improved or done differently?</p>
-        <div class="grid gap-x-6 lg:gap-x-10 gap-y-10 md:gap-y-2 md:grid-cols-3">
-          {proof.map((p) => (
-            <div class="text-center grid gap-2 md:row-span-3 md:grid-rows-subgrid">
-              <svg viewBox="0 0 240 150" class="pr-static w-56 h-auto mx-auto mb-5" aria-hidden="true">
-                {p.id === 'inbox' && (<>
-                  <rect x="40" y="15" width="160" height="120" rx="6" class="hww-line hww-fill" />
-                  {[0, 1, 2].map((k) => (<>
-                    <rect x="55" y={32 + k * 32} width="100" height="20" rx="3" class="hww-line hww-fill pr-in" style={`animation-delay: ${k * 0.5}s`} />
-                    <path d={`M168 ${42 + k * 32} l5 5 l10 -10`} class="hww-accent pr-tick" style={`animation-delay: ${1.6 + k * 0.5}s`} />
-                  </>))}
-                </>)}
-                {p.id === 'members' && (<>
-                  <rect x="70" y="40" width="100" height="70" rx="6" class="hww-accent hww-fill pr-whole" />
-                  <path d="M70 58 H170 M103 58 V110 M137 58 V110 M70 84 H170" class="hww-line pr-whole" />
-                  <rect x="108" y="63" width="24" height="16" rx="2" class="hww-dot pr-whole" />
-                  {[[-60, -25], [55, -30], [-55, 30], [60, 28], [0, -45]].map(([dx, dy], k) => (
-                    <rect x={100 + (k % 3) * 0} y="62" width="40" height="26" rx="3" class="hww-line hww-fill pr-merge" style={`--dx: ${dx}px; --dy: ${dy}px; animation-delay: ${k * 0.08}s`} />
-                  ))}
-                </>)}
-                {p.id === 'freelance' && (<>
-                  <circle cx="28" cy="62" r="9" class="hww-line hww-fill" />
-                  <path d="M14 92 C14 76, 42 76, 42 92" class="hww-line" />
-                  <path d="M52 80 H215" class="hww-line" />
-                  {[90, 145, 200].map((x, k) => (<>
-                    <circle cx={x} cy="80" r="13" class="hww-line hww-fill" />
-                    <path d={`M${x - 6} 80 l4 4 l8 -8`} class="hww-accent pr-step" style={`animation-delay: ${0.9 + k * 0.9}s`} />
-                  </>))}
-                  <circle cx="52" cy="80" r="5" class="hww-dot pr-travel" />
-                </>)}
-              </svg>
-              <h3 class="text-lg font-semibold text-ink-primary self-start">{p.title}</h3>
-              <p class="text-ink-muted text-sm leading-relaxed">{p.body}</p>
-            </div>
+    <section id="built" aria-labelledby="built-title" class="scroll-mt-24 py-16 md:py-24 border-b border-surface-subtle">
+      <div class="w-full max-w-screen-xl mx-auto px-4 sm:px-6">
+        <h2 id="built-title" class="mb-6 text-center text-3xl font-semibold text-ink-primary text-balance md:mb-8 md:text-4xl">A few examples of what we’ve built</h2>
+        <div
+          id="project-slides"
+          tabindex="0"
+          role="group"
+          aria-label="Project examples"
+          class="project-slides relative grid auto-cols-[100%] grid-flow-col snap-x snap-mandatory gap-4 overflow-x-auto rounded-2xl motion-safe:scroll-smooth"
+        >
+          {examples.map(({ title, body, image, alt, width, height, caption }) => (
+            <article class="grid content-start snap-start gap-5 text-center md:text-left rounded-2xl border border-surface-subtle bg-white p-4 sm:p-6 md:grid-cols-[1fr_2fr] md:items-center md:content-center lg:gap-10 lg:p-8">
+              <div class="max-w-prose">
+                <h3 class="text-2xl md:text-3xl font-semibold text-ink-primary text-balance">{title}</h3>
+                <p class="mt-4 text-ink-muted leading-relaxed">{body}</p>
+              </div>
+              <figure>
+                <img src={image} alt={alt} width={width} height={height} loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-surface-subtle" />
+                <figcaption class="mt-2 text-xs text-ink-muted">{caption}</figcaption>
+              </figure>
+            </article>
           ))}
         </div>
+        <div id="project-controls" hidden>
+          <div class="mt-4 flex items-center justify-center gap-3 sm:gap-5">
+            <button type="button" data-direction="-1" aria-controls="project-slides" aria-disabled="true" class="project-control">
+              <span aria-hidden="true">←</span> Previous
+            </button>
+            <p id="project-count" class="min-w-12 text-center text-sm text-ink-muted tabular-nums" role="status">1 of {examples.length}</p>
+            <button type="button" data-direction="1" aria-controls="project-slides" aria-disabled="false" class="project-control">
+              Next <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <p class="mx-auto mt-10 max-w-3xl border-t border-surface-subtle pt-8 text-center text-ink-muted leading-relaxed md:mt-14 md:pt-10">
+          AI has given more people the chance to become developers and build things the way they want them to work. We are truly living in a time where the only limit is indeed our own imagination.
+        </p>
       </div>
     </section>
+
+    <WhyUs />
 
     <section class="py-16 md:py-24 border-b border-surface-subtle bg-white">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
@@ -72,3 +93,61 @@ const proof = [
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .project-slides[data-enhanced] { scrollbar-width: none; }
+  .project-control {
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl border border-ink-muted px-3 text-sm font-medium text-ink-primary;
+  }
+  .project-control[aria-disabled="false"]:hover { @apply bg-surface-subtle; }
+  .project-control[aria-disabled="true"] { @apply border-surface-subtle text-ink-muted; }
+</style>
+
+<script>
+  function setupProjectCarousel() {
+    const track = document.querySelector<HTMLElement>('#project-slides');
+    const controls = document.querySelector<HTMLElement>('#project-controls');
+    const count = document.querySelector('#project-count');
+    const previous = controls?.querySelector<HTMLButtonElement>('[data-direction="-1"]');
+    const next = controls?.querySelector<HTMLButtonElement>('[data-direction="1"]');
+    if (!track || !controls || !count || !previous || !next || track.hasAttribute('data-enhanced')) return;
+
+    const slides = Array.from(track.querySelectorAll<HTMLElement>('article'));
+    const lastIndex = slides.length - 1;
+    let active = 0;
+    let settleTimer: number | undefined;
+
+    function showPosition(index: number) {
+      active = index;
+      count!.textContent = `${index + 1} of ${slides.length}`;
+      previous!.setAttribute('aria-disabled', String(index === 0));
+      next!.setAttribute('aria-disabled', String(index === lastIndex));
+    }
+
+    function syncPosition() {
+      const step = slides[1].offsetLeft - slides[0].offsetLeft;
+      const index = Math.max(0, Math.min(lastIndex, Math.round(track!.scrollLeft / step)));
+      if (index !== active) showPosition(index);
+    }
+
+    function move(direction: number) {
+      const index = active + direction;
+      if (index < 0 || index > lastIndex) return;
+      track!.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft });
+      showPosition(index);
+    }
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(syncPosition, 150);
+    }, { passive: true });
+    syncPosition();
+    track.setAttribute('data-enhanced', '');
+    controls.hidden = false;
+  }
+
+  setupProjectCarousel();
+  document.addEventListener('astro:page-load', setupProjectCarousel);
+</script>
