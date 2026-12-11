@@ -5,7 +5,7 @@ export const PALS = { plural: 'PALs', singular: 'PAL', path: 'pals' } as const;
 
 // Nav and footer links to /pals/ (owner, 2026-12-03: off while the page is built section by section).
 // The page itself is reachable by its URL but left out of the sitemap (astro.config.mjs) until this is true.
-export const PALS_LIVE = false;
+export const PALS_LIVE = true;
 
 export const enginesUrl = () => `/${PALS.path}/`;
 export const engineUrl = (slug: string) => `/${PALS.path}/${slug}/`;
@@ -110,7 +110,7 @@ export interface PalCard {
 }
 
 export const palCards: PalCard[] = ([
-  // The foundation every other PAL reads (owner, 2026-12-03). Wording is a draft for owner approval.
+  // The foundation every other PAL reads (owner, 2026-12-03). Wording approved by owner 2026-12-11.
   { name: 'CNS', status: 'in-development', kind: 'local',
     line: 'Organise your organisation’s knowledge in your own environment, so any AI app you choose can find its way around it. Every other PAL builds on it.',
     example: 'Set up our CNS from our shared drive and show me the page map before you write anything.' },
