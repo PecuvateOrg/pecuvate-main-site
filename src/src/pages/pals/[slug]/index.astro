@@ -29,7 +29,7 @@ const appJsonLd = {
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <a href={enginesUrl()} class="inline-flex min-h-[44px] items-center text-sm text-ink-muted hover:text-ink-primary mb-6">← All {PALS.plural}</a>
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">{title}{engine.status === 'in-development' && ' · In development'}</p>
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">{engine.heroTitle ?? title}</h1>
+        <h1 class="hero-in text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">{engine.heroTitle ?? title}</h1>
         <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">{engine.summary}</p>
         <p class="mt-6 text-sm text-ink-muted">Works with: {engine.worksWith}</p>
       </div>
