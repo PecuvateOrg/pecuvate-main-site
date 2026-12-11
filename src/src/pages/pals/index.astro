@@ -6,7 +6,7 @@ import Faq from '@/components/Faq.astro';
 import { PALS, palCards, engineUrl } from '@/lib/pals';
 
 const faqs = [
-  { q: `Why not just ask my AI directly?`, a: `Your AI can talk about a task, but how well, accurately and consistently it does the task depends on the logic behind its tools. ${PALS.plural} are built for AI from the start: they turn your prompt into the right steps, give consistent results and are built to use tokens efficiently.` },
+  { q: `Why not just ask my AI directly?`, a: `Your AI can talk about a task, but how well, accurately and consistently it does the task depends on the logic behind its tools. ${PALS.plural} are built for AI from the start. They turn your prompt into the right steps, give consistent results and are built to use tokens efficiently.` },
   { q: `Which AI apps work with ${PALS.plural}?`, a: `AI apps that support connectors (MCP), such as Claude. Each ${PALS.singular}’s page lists the apps it works with.` },
   { q: 'What does it cost?', a: `Start free, and pay only for what you use as you grow.` },
   { q: 'Can I add features?', a: `Yes. Each ${PALS.singular} is a small pack of features that does the core job. Add more features when you need them.` },
@@ -15,6 +15,9 @@ const faqs = [
   { q: `Is a ${PALS.singular} software or a service?`, a: `Software. It does the work you ask for; you stay responsible for the decisions.` },
   { q: `Can you build a ${PALS.singular} for my job?`, a: `Tell us what you need through the contact page. New ${PALS.plural} start from the jobs people ask for.` },
 ];
+
+// Sections switched on one at a time as each is ready (owner, 2026-12-03).
+const show = { cards: false, cns: true, how: false, faq: false };
 
 const statusLabel = { available: 'Available', 'in-development': 'In development', planned: 'Planned' } as const;
 const SHOWN = 3;
@@ -35,12 +38,16 @@ const how = [
     <section class="pt-16 md:pt-24 pb-10 md:pb-12">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-3">Pecuvate {PALS.plural}</p>
-        <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Run business tasks directly from your AI.</h1>
+        <h1 class="hero-in text-4xl md:text-5xl font-semibold leading-tight text-balance text-ink-primary">Run business tasks directly from your AI.</h1>
         <p class="mt-6 text-lg text-ink-muted leading-relaxed text-balance">Connect a Pecuvate {PALS.singular} to the AI tool you already use and describe what you need. Each {PALS.singular} runs in the background, giving your AI the tools and rules to carry out a specific job.</p>
+        {show.cards && (
+          <div class="mt-10"><a href="#choose" class="cta">Choose Your {PALS.singular} <span class="cta-arrow" aria-hidden="true">→</span></a></div>
+        )}
       </div>
     </section>
 
-    <section class="pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
+    {show.cards && (
+<section id="choose" class="scroll-mt-24 pt-4 md:pt-6 pb-16 md:pb-24 border-b border-surface-subtle" aria-labelledby="list-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="list-heading" class="sr-only">The {PALS.plural}</h2>
         {sharedLabel && <p class="text-xs font-medium uppercase tracking-wider text-brand-orange-text mb-6 text-center">{sharedLabel}</p>}
@@ -74,16 +81,28 @@ const how = [
         </script>
       </div>
     </section>
+    )}
 
     <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="what-heading">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <h2 id="what-heading" class="text-3xl font-semibold mb-6 text-ink-primary">What is a {PALS.singular}?</h2>
-        <p class="text-ink-muted leading-relaxed text-balance">A {PALS.singular}, short for Pecuvate Abstraction Layer, is a modular engine we build for a particular business task. It brings together the tools your AI needs and the logic for using them: what information to ask for, which steps to take and when to ask for your approval.</p>
+        <p class="text-ink-muted leading-relaxed text-balance">A {PALS.singular}, short for Pecuvate Abstraction Layer, is a modular engine we build for a particular business task. It brings together the tools your AI needs and the logic for using them. It helps your AI identify what information to ask for, which steps to take and when to ask for your approval.</p>
         <p class="mt-4 text-ink-muted leading-relaxed text-balance">We design each {PALS.singular} around how AI models work, to use tokens efficiently and produce accurate, consistent results. Start with the core functions and add more as your needs grow.</p>
       </div>
     </section>
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="how-heading">
+    {show.cns && (
+<section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="cns-heading">
+      <div class="w-full max-w-3xl mx-auto px-6 text-center">
+        <h2 id="cns-heading" class="text-3xl font-semibold mb-6 text-ink-primary">Every {PALS.singular} starts from your CNS</h2>
+        <p class="text-ink-muted leading-relaxed text-balance">Your CNS, or Central Nervous System, is your organisation’s knowledge organised in your own environment. It covers what you do, how you work and where things are. Any AI app you choose can find its way around it.</p>
+        <p class="mt-4 text-ink-muted leading-relaxed text-balance">The CNS {PALS.singular} builds your CNS from the sources you already have and keeps it up to date. Every other {PALS.singular} reads from it, so your AI works from your facts, not guesses. Your CNS stays yours, and it works with any AI app, not only ours.</p>
+      </div>
+    </section>
+    )}
+
+    {show.how && (
+<section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="how-heading">
       <div class="w-full max-w-content mx-auto px-6">
         <h2 id="how-heading" class="text-3xl font-semibold mb-12 text-ink-primary text-center">How it works</h2>
         <ol class="grid gap-8 md:grid-cols-3">
@@ -97,10 +116,13 @@ const how = [
         </ol>
       </div>
     </section>
+    )}
 
-    <section class="py-16 md:py-24 border-b border-surface-subtle bg-white" aria-labelledby="faq-heading">
+    {show.faq && (
+<section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="faq-heading">
       <Faq items={faqs} headingId="faq-heading" />
     </section>
+    )}
 
     <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="suggest-heading">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
