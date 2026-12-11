@@ -60,7 +60,7 @@ const how = [
               <p class="mt-3 text-ink-muted text-sm leading-relaxed mb-4">{g.line}</p>
               <p class="text-sm italic text-ink-primary border-l-2 border-brand-orange pl-4 mb-6">“{g.example}”</p>
               {g.slug && (
-                <a href={engineUrl(g.slug)} class="mt-auto flex w-full min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">
+                <a href={engineUrl(g.slug)} class="btn-outline mt-auto w-full">
                   Explore the {g.name} {PALS.singular}
                 </a>
               )}
@@ -69,7 +69,7 @@ const how = [
         </ul>
         {palCards.length > SHOWN && (
           <div class="mt-10 text-center">
-            <button type="button" id="more-pals" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">View more {PALS.plural}</button>
+            <button type="button" id="more-pals" class="btn-outline">View more {PALS.plural}</button>
           </div>
         )}
         <noscript><style>[data-more]{display:flex!important}#more-pals{display:none}</style></noscript>
@@ -127,7 +127,7 @@ const how = [
     <section class="py-16 md:py-24 border-b border-surface-subtle" aria-labelledby="suggest-heading">
       <div class="w-full max-w-3xl mx-auto px-6 text-center">
         <h2 id="suggest-heading" class="text-3xl font-semibold mb-8 text-ink-primary">What would you like your AI app to do?</h2>
-        <a href="/contact/" class="inline-flex min-h-[44px] items-center justify-center px-6 border border-ink-primary text-ink-primary font-medium hover:bg-ink-primary hover:text-white transition-colors duration-200">Suggest a {PALS.singular}</a>
+        <a href="/contact/" class="btn-outline">Suggest a {PALS.singular}</a>
       </div>
     </section>
   </main>

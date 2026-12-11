@@ -9,38 +9,26 @@ const HIDDEN_TOPICS = ['PALs'];
 const topics = ['A platform or app', 'Automation and AI', 'Operations and finance', 'PALs', 'Partnership', 'Something else'].filter((t) => !HIDDEN_TOPICS.includes(t));
 const email = 'enquiries@pecuvate.com';
 const steps = ['We look into the source of your need.', 'We reply by email with how we’d approach it.', 'If it’s a fit, we set up a short call.', 'Once you’re happy, we start building.'];
-const input = 'w-full min-h-[48px] px-4 rounded-xl border border-brand-gray bg-surface text-base text-ink-primary placeholder:text-ink-muted/70 hover:border-ink-muted focus:bg-white focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/20 outline-none transition';
+const input = 'w-full min-h-[48px] px-4 rounded-xl border border-brand-gray bg-surface text-base text-ink-primary placeholder:text-ink-muted hover:border-ink-muted focus:bg-white focus:border-brand-orange focus:ring-4 focus:ring-brand-orange/20 outline-none transition';
 const label = 'block text-sm font-medium mb-2 text-ink-primary';
 ---
 
 <BaseLayout
   title="Get in touch — Pecuvate"
-  description="Need something built, a process automated or a PAL connected? Got questions about how we work? Let us know."
+  description="Tell us what you’re trying to build, improve or automate."
   canonical="https://www.pecuvate.com/contact/"
 >
   <SiteHeader />
-  <main class="py-16 md:py-24">
-    <div class="w-full max-w-content mx-auto px-6 grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16 items-start">
+  <main class="py-10 md:py-24">
+    <div class="w-full max-w-content mx-auto px-6 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-x-16 lg:grid-rows-[auto_1fr] items-start">
 
-      <div>
-        <h1 class="sr-only">Contact Pecuvate</h1>
-        <p class="text-lg text-ink-muted leading-relaxed">Need something built, a process automated or a PAL connected? Got questions about how we work? Let us know.</p>
+      <div class="lg:col-start-1 lg:row-start-1">
+        <h1 class="mb-4 text-3xl md:text-4xl font-semibold text-ink-primary">Contact Pecuvate</h1>
+        <p class="text-lg text-ink-muted leading-relaxed">Tell us what you’re trying to build, improve or automate.</p>
 
-        <h2 class="mt-10 mb-4 text-sm font-semibold text-ink-primary">What happens next</h2>
-        <ol class="grid gap-4">
-          {steps.map((s, i) => (
-            <li class="flex gap-4 items-start">
-              <span class="flex-none w-8 h-8 rounded-full bg-brand-orange/15 text-brand-orange-text text-sm font-semibold flex items-center justify-center">{i + 1}</span>
-              <span class="pt-1 text-ink-muted leading-relaxed">{s}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-6 text-ink-muted leading-relaxed">Just have a question? Ask it here and we’ll reply by email.</p>
-
-        <p class="mt-10 text-sm text-ink-muted">Prefer email? Write to <a href={`mailto:${email}`} class="inline-flex min-h-[44px] items-center text-brand-orange-text font-medium hover:underline">{email}</a></p>
       </div>
 
-      <div class="bg-white rounded-2xl shadow-[0_8px_30px_rgba(26,26,26,0.08)] ring-1 ring-black/5 p-6 sm:p-10">
+      <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 bg-white rounded-2xl shadow-[0_8px_30px_rgba(26,26,26,0.08)] ring-1 ring-black/5 p-6 sm:p-10">
         <form id="contact-form" class="grid gap-6" novalidate data-sitekey={siteKey}>
           <div>
             <label for="topic" class={label}>What can we help with?</label>
@@ -76,7 +64,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
           </div>
           <div id="captcha-box" class="flex justify-center"></div>
           <p id="form-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 rounded-lg px-4 py-3"></p>
-          <button type="submit" class="w-full min-h-[52px] rounded-xl bg-brand-orange-text text-white font-semibold hover:bg-ink-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange/40 transition-colors duration-200 disabled:opacity-60">Send message →</button>
+          <button type="submit" class="cta w-full disabled:opacity-60">Send message <span class="cta-arrow" aria-hidden="true">→</span></button>
           <p class="text-xs text-ink-muted text-center">
             We use your details only to reply to you. See our <a href="/legal/privacy-policy" class="underline hover:text-ink-primary">privacy policy</a>.
           </p>
@@ -89,6 +77,19 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
         </div>
       </div>
 
+      <section class="lg:col-start-1 lg:row-start-2" aria-labelledby="next-steps">
+        <h2 id="next-steps" class="mb-4 text-sm font-semibold text-ink-primary">What happens next</h2>
+        <ol class="grid gap-4">
+          {steps.map((s, i) => (
+            <li class="flex gap-4 items-start">
+              <span class="flex-none w-8 h-8 rounded-full bg-brand-orange/15 text-brand-orange-text text-sm font-semibold flex items-center justify-center">{i + 1}</span>
+              <span class="pt-1 text-ink-muted leading-relaxed">{s}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p class="mt-5 text-sm text-ink-muted">Prefer email? Write to <a href={`mailto:${email}`} class="inline-flex min-h-[44px] items-center text-brand-orange-text font-medium hover:underline">{email}</a></p>
+      </section>
     </div>
   </main>
   <Footer />
@@ -171,7 +172,7 @@ const label = 'block text-sm font-medium mb-2 text-ink-primary';
       }
       if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
       button.disabled = false;
-      button.textContent = 'Send message →';
+      button.innerHTML = 'Send message <span class="cta-arrow" aria-hidden="true">→</span>';
     });
   })();
 </script>

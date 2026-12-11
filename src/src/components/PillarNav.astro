@@ -1,6 +1,6 @@
 ---
 // Category links across the top of the blog index and category pages.
-import { pillars, pillarLabel } from '@/lib/pillars';
+import { pillars } from '@/lib/pillars';
 import { blogUrl, categoryUrl } from '@/lib/blog';
 
 interface Props {
@@ -9,14 +9,14 @@ interface Props {
 }
 
 const { current, used } = Astro.props;
-const linkClass = 'inline-flex items-center min-h-[44px] px-3 border text-xs transition-colors duration-200';
-const active = 'border-brand-orange text-brand-orange-text';
-const idle = 'border-surface-subtle text-ink-muted hover:text-ink-primary hover:border-ink-muted';
+const linkClass = 'inline-flex items-center min-h-[44px] min-w-[44px] justify-center px-4 rounded-full border text-sm transition-colors duration-200';
+const active = 'border-ink-primary bg-ink-primary text-white';
+const idle = 'border-surface-subtle bg-white text-ink-muted hover:text-ink-primary hover:border-ink-muted';
 ---
 
 <nav aria-label="Categories" class="flex flex-wrap justify-center gap-2 mb-12">
   <a href={blogUrl()} class={`${linkClass} ${current ? idle : active}`}>All</a>
   {pillars.filter((p) => used.has(p.slug)).map((p) => (
-    <a href={categoryUrl(p.slug)} class={`${linkClass} ${current === p.slug ? active : idle}`}>{pillarLabel(p)}</a>
+    <a href={categoryUrl(p.slug)} class={`${linkClass} ${current === p.slug ? active : idle}`}>{p.name}</a>
   ))}
 </nav>

@@ -7,7 +7,7 @@ author: "Shaun Barnett"
 originalUrl: "https://medium.com/@pecuvate.shaun/a-new-approach-to-education-fbe611351e77"
 ---
 
-#### How We Lost the Purpose of Education — and How to Get It Back.
+## How We Lost the Purpose of Education — and How to Get It Back.
 
 The way education is being taught needs to change.
 
@@ -19,7 +19,7 @@ The problem with this narrative is profound. The actual benefits of learning sub
 
 I myself didn’t particularly enjoy my secondary school experience, although I was a fairly good student. But as I grew older and had the freedom to explore different things, I began to realise what the true purpose of these subjects were. I’ve since made it my mission to relay this understanding to my children.
 
-### The Hidden Power of School Subjects
+## The Hidden Power of School Subjects
 
 Take mathematics, for example. Calculus isn’t simply about learning how to find answers to equations. It teaches the brain how to process complex problems and develop formulas to solve them. The skill isn’t in memorising the quadratic formula — it’s in training your mind to break down complexity into manageable parts.
 
@@ -29,7 +29,7 @@ Then there’s science. Science trains us to experiment, to tweak variables, and
 
 I could go on until I’ve covered all the fundamental subjects in the curriculum, but that’s not necessary for the scope of this piece. If you want a more detailed breakdown — based on my observations and with assistance from ChatGPT — you can [view the full breakdown here](https://pecuvate.notion.site/A-Deep-Dive-Into-the-Benefits-of-Education-2b5745098fc18078a19dc5a4ea0ae4e8?source=copy_link), where you’ll have the ability to comment, discuss, and contribute to this idea.
 
-### The Real Problem We Need to Solve
+## The Real Problem We Need to Solve
 
 Here’s what I’m attempting to address: education, as it currently stands, is not stimulating for many students going through the curriculum. This is simply because they’re not taught why learning these things is crucial or how they’ll benefit from them beyond eventually becoming employed in what seems like an unmotivating, unfulfilling, and non-progressive working environment.
 
