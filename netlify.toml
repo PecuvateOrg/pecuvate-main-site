@@ -118,3 +118,10 @@
   to     = "/pals/"
   status = 302
 
+# PALs hidden 2026-12-30 (owner); 302 so they can return.
+# Remove with PALS_LIVE = true in src/src/lib/pals.ts.
+[[redirects]]
+  from   = "/pals/*"
+  to     = "/"
+  status = 302
+  force  = true

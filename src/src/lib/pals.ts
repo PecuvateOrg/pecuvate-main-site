@@ -5,7 +5,7 @@ export const PALS = { plural: 'PALs', singular: 'PAL', path: 'pals' } as const;
 
 // Nav and footer links to /pals/ (owner, 2026-12-03: off while the page is built section by section).
 // The page itself is reachable by its URL but left out of the sitemap (astro.config.mjs) until this is true.
-export const PALS_LIVE = true;
+export const PALS_LIVE = false;
 
 export const enginesUrl = () => `/${PALS.path}/`;
 export const engineUrl = (slug: string) => `/${PALS.path}/${slug}/`;
