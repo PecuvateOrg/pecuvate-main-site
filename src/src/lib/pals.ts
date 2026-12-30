@@ -110,9 +110,9 @@ export interface PalCard {
 }
 
 export const palCards: PalCard[] = ([
-  // The foundation every other PAL reads (owner, 2026-12-03). Wording approved by owner 2026-12-11.
+  // The foundation every other PAL reads (owner, 2026-12-03). Wording approved by owner 2026-12-11; claims narrowed to what is tested 2026-12-30.
   { name: 'CNS', status: 'in-development', kind: 'local',
-    line: 'Organise your organisation’s knowledge in your own environment, so any AI app you choose can find its way around it. Every other PAL builds on it.',
+    line: 'Organise your organisation’s knowledge in your own environment, so your AI can find its way around it. Every other PAL builds on it.',
     example: 'Set up our CNS from our shared drive and show me the page map before you write anything.' },
   { name: 'E-Sign', product: 'PecuSign', status: 'in-development', kind: 'online', slug: 'pecusign',
     line: 'Send an agreement for signature from your AI. Check who will receive it before you send it, then get a signed copy back.',
